@@ -245,6 +245,57 @@ class TestUniversalRagTemplate(unittest.TestCase):
         self.assertTrue(any("chnodeip" in v for v in blocked_res["violations"]))
         self.assertTrue(any("chportethernet" in s for s in blocked_res["suggestions"]))
 
+    def test_version_helpers_and_web_deduplication(self) -> None:
+        """驗證版本解析、規範化 URL 與跨版本折疊去重機制"""
+        # 1. 驗證 URL 規範化（移除版本號）
+        url_920 = "https://www.ibm.com/docs/en/flashsystem-5x00/9.2.0?topic=summary-node-canister-indicators"
+        url_860 = "https://www.ibm.com/docs/en/flashsystem-5x00/8.6.0?topic=summary-node-canister-indicators"
+        norm_url = vector_store.normalize_docs_url(url_920)
+        self.assertEqual(norm_url, "https://www.ibm.com/docs/en/flashsystem-5x00?topic=summary-node-canister-indicators")
+        self.assertEqual(vector_store.normalize_docs_url(url_860), norm_url)
+
+        # 2. 驗證版本元組比較
+        self.assertGreater(vector_store.parse_version_tuple("9.2.0"), vector_store.parse_version_tuple("9.1.3"))
+        self.assertGreater(vector_store.parse_version_tuple("9.1.3"), vector_store.parse_version_tuple("8.7.0"))
+        self.assertEqual(vector_store.parse_version_tuple("8.7.0"), (8, 7, 0))
+
+        # 3. 驗證跨版本折疊去重（未指定版本時保留最新版，並標註 other_versions）
+        mock_items = [
+            {
+                "content": "Short intro 8.4.0",
+                "metadata": {"type": "web", "url": "https://www.ibm.com/docs/en/flashsystem-5x00/8.4.0?topic=indicators", "version": "8.4.0", "product": "flashsystem-5x00"},
+                "similarity_score": 0.85,
+            },
+            {
+                "content": "Full detailed content 9.2.0 with table and fast flash indicators",
+                "metadata": {"type": "web", "url": "https://www.ibm.com/docs/en/flashsystem-5x00/9.2.0?topic=indicators", "version": "9.2.0", "product": "flashsystem-5x00"},
+                "similarity_score": 0.90,
+            },
+            {
+                "content": "Medium content 8.7.0",
+                "metadata": {"type": "web", "url": "https://www.ibm.com/docs/en/flashsystem-5x00/8.7.0?topic=indicators", "version": "8.7.0", "product": "flashsystem-5x00"},
+                "similarity_score": 0.88,
+            },
+            {
+                "content": "PDF Doc Content",
+                "metadata": {"type": "pdf", "source": "guide.pdf", "page": 10},
+                "similarity_score": 0.95,
+            },
+        ]
+
+        deduped = vector_store.deduplicate_web_by_normalized_url(mock_items, target_version="")
+        # 應剩下 1 個 PDF 與 1 個代表 Web（共 2 筆）
+        self.assertEqual(len(deduped), 2)
+        web_res = [x for x in deduped if x.get("metadata", {}).get("type") == "web"][0]
+        self.assertEqual(web_res["metadata"]["version"], "9.2.0")
+        self.assertEqual(web_res["metadata"]["other_versions"], ["8.7.0", "8.4.0"])
+        self.assertEqual(web_res["similarity_score"], 0.90)
+
+        # 4. 指定版本過濾時，應保留指定版本
+        deduped_v870 = vector_store.deduplicate_web_by_normalized_url(mock_items, target_version="8.7.0")
+        web_v870 = [x for x in deduped_v870 if x.get("metadata", {}).get("type") == "web"][0]
+        self.assertEqual(web_v870["metadata"]["version"], "8.7.0")
+
 
 if __name__ == "__main__":
     unittest.main()

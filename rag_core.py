@@ -47,8 +47,10 @@ def format_context_blocks(docs: List[Dict[str, Any]]) -> str:
         page = meta.get("page", 1)
         url = meta.get("url", "")
         score = doc.get("similarity_score", 0.0)
+        other_v = meta.get("other_versions")
+        v_note = f" (亦適用於版本: {', '.join(other_v)})" if other_v else ""
         if doc_type == "web" and url:
-            header = f"[資料 {idx} | 網頁來源: {url} | 相關度: {score:.2f}]"
+            header = f"[資料 {idx} | 網頁來源: {url}{v_note} | 相關度: {score:.2f}]"
         else:
             header = f"[資料 {idx} | PDF 來源: {src}, 第 {page} 頁 | 相關度: {score:.2f}]"
         blocks.append(f"{header}\n{doc.get('content', '')}")

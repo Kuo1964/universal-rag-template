@@ -138,6 +138,103 @@ def parse_docs_version(url: str) -> Dict[str, str]:
     return {"product": m.group(1), "version": m.group(2)} if m else {}
 
 
+def normalize_docs_url(url: str) -> str:
+    """
+    將 IBM Documentation 網址規範化（移除版本號），
+    例如 https://www.ibm.com/docs/en/flashsystem-5x00/9.2.0?topic=summary-node-canister-indicators
+    轉換為 https://www.ibm.com/docs/en/flashsystem-5x00?topic=summary-node-canister-indicators
+    """
+    if not url:
+        return ""
+    return re.sub(r"(/docs/en/[^/?]+)/[^/?]+", r"\1", url)
+
+
+def parse_version_tuple(v: str) -> tuple[int, ...]:
+    """將版本字串轉換為可比較的數字元組，例如 '9.2.0' -> (9, 2, 0), '9.1.3' -> (9, 1, 3)"""
+    if not v:
+        return (0,)
+    parts = []
+    for p in re.findall(r"\d+", str(v)):
+        try:
+            parts.append(int(p))
+        except ValueError:
+            parts.append(0)
+    return tuple(parts) if parts else (0,)
+
+
+def deduplicate_web_by_normalized_url(
+    items: List[Dict[str, Any]],
+    target_version: str = "",
+) -> List[Dict[str, Any]]:
+    """
+    針對網頁文件依規範化 URL (去掉版本號) 進行跨版本折疊去重。
+    若未指定版本，預設保留最新版本 (如 9.2.0 > 9.1.3 > 8.7.0)，
+    並在 metadata['other_versions'] 記錄該主題涵蓋的其他版本。
+    若指定版本，則保留符合該版本之項目。
+    """
+    non_web_items: List[Dict[str, Any]] = []
+    web_groups: Dict[str, List[Dict[str, Any]]] = {}
+
+    for item in items:
+        meta = item.get("metadata", {})
+        if meta.get("type") != "web" or not meta.get("url"):
+            non_web_items.append(item)
+            continue
+
+        norm_url = normalize_docs_url(meta.get("url", ""))
+        if norm_url not in web_groups:
+            web_groups[norm_url] = []
+        web_groups[norm_url].append(item)
+
+    folded_web_items: List[Dict[str, Any]] = []
+    for norm_url, group in web_groups.items():
+        if not group:
+            continue
+
+        all_versions = set()
+        for g in group:
+            v = g.get("metadata", {}).get("version")
+            if v:
+                all_versions.add(str(v))
+
+        if target_version:
+            matching = [g for g in group if str(g.get("metadata", {}).get("version")) == target_version]
+            candidates = matching if matching else group
+        else:
+            candidates = group
+
+        def _rep_sort_key(x: Dict[str, Any]) -> tuple:
+            m = x.get("metadata", {})
+            v_tuple = parse_version_tuple(str(m.get("version", "")))
+            score = float(x.get("similarity_score", 0.0))
+            content_len = len(str(x.get("content", "")))
+            return (v_tuple, score, content_len)
+
+        sorted_candidates = sorted(candidates, key=_rep_sort_key, reverse=True)
+        rep = dict(sorted_candidates[0])
+        rep_meta = dict(rep.get("metadata", {}))
+
+        max_score = max(float(g.get("similarity_score", 0.0)) for g in group)
+        rep["similarity_score"] = round(max_score, 4)
+
+        longest_content = max((g.get("content", "") for g in group), key=len)
+        if len(longest_content) > len(rep.get("content", "")):
+            rep["content"] = longest_content
+
+        rep_version = str(rep_meta.get("version", ""))
+        other_versions = sorted(
+            [v for v in all_versions if v != rep_version],
+            key=parse_version_tuple,
+            reverse=True,
+        )
+        if other_versions:
+            rep_meta["other_versions"] = other_versions
+        rep["metadata"] = rep_meta
+        folded_web_items.append(rep)
+
+    return non_web_items + folded_web_items
+
+
 def get_fts_db_path() -> Path:
     """取得目前 SQLite FTS5 資料庫路徑"""
     config.RAW_DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -424,15 +521,18 @@ def query_kb(
 
     # 軌道 1：ChromaDB 語意檢索。多取候選，讓網頁來源不被大量 PDF 擠出；
     # 指定版本時只用 version 過濾（type=web 過濾在本庫實測要 13 秒）。
+    # 擴大候選池以確保足夠多的不同主題與 PDF 頁面能進入去重融合階段
+    n_chroma = max(top_k * 8, 80)
+    n_fts = max(top_k * 4, 40)
+
     vector_results: List[Dict[str, Any]] = []
     try:
         collection = get_chroma_collection(collection_name=collection_name)
         total_count = collection.count()
         if total_count > 0:
-            n_results = min(max(top_k * 5, 20), total_count)
             query_args: Dict[str, Any] = {
                 "query_texts": [enhanced_query],
-                "n_results": n_results,
+                "n_results": min(n_chroma, total_count),
                 "include": ["documents", "metadatas", "distances"],
             }
             if version:
@@ -458,7 +558,7 @@ def query_kb(
                 # 版本過濾排除了 PDF，另外不過濾取一組 PDF 候選補回
                 pdf_res = collection.query(
                     query_texts=[enhanced_query],
-                    n_results=min(max(top_k * 5, 20), total_count),
+                    n_results=min(n_chroma, total_count),
                     include=["documents", "metadatas", "distances"],
                 )
                 for doc, meta, dist in zip(
@@ -480,12 +580,12 @@ def query_kb(
         print(f"[警告] ChromaDB 向量檢索失敗: {exc}")
 
     # 軌道 2：SQLite FTS5 BM25 精確關鍵字檢索（一般 + 網頁專屬）
-    fts_results = search_fts_bm25(query_text, expanded_terms=expanded_terms, top_k=top_k, version=version)
+    fts_results = search_fts_bm25(query_text, expanded_terms=expanded_terms, top_k=n_fts, version=version)
     fts_results += search_fts_bm25(
-        query_text, expanded_terms=expanded_terms, top_k=top_k, version=version, doc_type="web"
+        query_text, expanded_terms=expanded_terms, top_k=n_fts, version=version, doc_type="web"
     )
 
-    # 雙軌結果融合與去重
+    # 雙軌結果融合與精確去重（保留完整度更高的內文）
     merged: Dict[str, Dict[str, Any]] = {}
     for item in vector_results + fts_results:
         meta = item.get("metadata", {})
@@ -505,6 +605,9 @@ def query_kb(
                 4,
             )
             existing["channel"] = "hybrid"
+            # 若後進項目內容更完整（如 FTS5 完整段落），更新為較長內文
+            if len(item.get("content", "")) > len(existing.get("content", "")):
+                existing["content"] = item["content"]
 
     # 機型優先：提問中的機型（如 5600）若與 PDF 檔名吻合加較多分；
     # 網頁只有系列層級（flashsystem-5x00），同系列加較少分。
@@ -519,10 +622,13 @@ def query_kb(
             elif meta.get("type") == "web" and str(meta.get("product", "")).lower() in series:
                 item["similarity_score"] = round(item["similarity_score"] + 0.1, 4)
 
-    ranked = sorted(merged.values(), key=lambda x: x.get("similarity_score", 0.0), reverse=True)
+    # 規範化 URL 跨版本折疊去重（同主題只留最新版本，並標記其他適用版本）
+    deduped = deduplicate_web_by_normalized_url(list(merged.values()), target_version=version)
+
+    ranked = sorted(deduped, key=lambda x: x.get("similarity_score", 0.0), reverse=True)
 
     # 保留名額：網頁來源至少佔 top_k 的一半（若有足夠網頁候選），其餘依分數
-    web_quota = top_k // 2
+    web_quota = min(top_k // 2, len([r for r in ranked if r.get("metadata", {}).get("type") == "web"]))
     web_items = [r for r in ranked if r.get("metadata", {}).get("type") == "web"][:web_quota]
     chosen_ids = {id(r) for r in web_items}
     rest = [r for r in ranked if id(r) not in chosen_ids][: top_k - len(web_items)]
