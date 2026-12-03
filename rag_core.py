@@ -116,11 +116,13 @@ def process_query(
     query_text: str,
     top_k: int = 12,
     profile_name: Optional[str] = None,
+    version: str = "",
 ) -> Dict[str, Any]:
     """執行完整的雙軌檢索、消歧檢測、生成與防幻覺稽核流程"""
     profile = load_active_profile(profile_name)
     clash_info = UniversalAmbiguityDetector.evaluate_clash(query_text, profile_name=profile_name)
-    docs = vector_store.query_kb(query_text=query_text, top_k=top_k)
+    docs = vector_store.query_kb(query_text=query_text, top_k=top_k, version=version)
+    abbreviations = vector_store.detect_abbreviations(query_text, profile)
 
     if not docs:
         return {
@@ -128,6 +130,7 @@ def process_query(
             "sources": [],
             "audit": {"passed": True, "violations": [], "suggestions": []},
             "clash": clash_info,
+            "abbreviations": abbreviations,
         }
 
     system_prompt = build_system_prompt(profile)
@@ -136,8 +139,14 @@ def process_query(
     if clash_info.get("has_clash"):
         clash_note = f"\n\n【偵測到潛在規格/概念衝突提醒】：{json.dumps(clash_info, ensure_ascii=False)}\n"
 
+    abbr_note = ""
+    if abbreviations:
+        lines = "\n".join(f"- {a['abbr']} = {a['full']}" for a in abbreviations)
+        abbr_note = f"\n【提問中的縮寫（來自知識庫）】：\n{lines}\n"
+
     user_prompt = (
         f"【使用者提問】：\n{query_text}\n"
+        f"{abbr_note}"
         f"{clash_note}\n"
         f"【雙軌檢索參考資料】：\n{context_text}\n\n"
         "請使用繁體中文給出精準、結構化且附帶來源標註的解答。"
@@ -151,6 +160,7 @@ def process_query(
             "sources": [d.get("metadata", {}) for d in docs],
             "audit": {"passed": False, "violations": [str(exc)], "suggestions": []},
             "clash": clash_info,
+            "abbreviations": abbreviations,
         }
 
     auditor = GroundingAuditor(profile_name=profile_name)
@@ -161,4 +171,5 @@ def process_query(
         "sources": [d.get("metadata", {}) for d in docs],
         "audit": audit_res,
         "clash": clash_info,
+        "abbreviations": abbreviations,
     }

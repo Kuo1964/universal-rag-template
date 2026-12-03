@@ -53,7 +53,12 @@ class UniversalEmbeddingFunction(chromadb.EmbeddingFunction):
             try:
                 from fastembed import TextEmbedding
 
-                self._fastembed_model = TextEmbedding("nomic-ai/nomic-embed-text-v1.5")
+                import os
+                from pathlib import Path
+
+                # 預設快取在系統暫存區，重啟後會被清掉而導致模型遺失；改放持久目錄
+                cache_dir = os.getenv("FASTEMBED_CACHE_PATH", "").strip() or str(Path.home() / ".cache" / "fastembed")
+                self._fastembed_model = TextEmbedding("nomic-ai/nomic-embed-text-v1.5", cache_dir=cache_dir)
                 logger.info("已成功載入 fastembed nomic-embed-text-v1.5 ONNX 模型。")
             except Exception as exc:
                 logger.debug("無法載入 fastembed (%s)，將使用備援機制。", exc)

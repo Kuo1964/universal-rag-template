@@ -1,0 +1,2634 @@
+{
+ "aas": {
+  "abbr": "AAS",
+  "definition": "",
+  "docs": "24",
+  "full": "advanced administration system",
+  "source": ""
+ },
+ "ack": {
+  "abbr": "ACK",
+  "definition": "",
+  "docs": "12",
+  "full": "acknowledgment",
+  "source": ""
+ },
+ "ad": {
+  "abbr": "AD",
+  "definition": "",
+  "docs": "13",
+  "full": "active directory",
+  "source": ""
+ },
+ "aes": {
+  "abbr": "AES",
+  "definition": "",
+  "docs": "35",
+  "full": "advanced encryption standard",
+  "source": ""
+ },
+ "ai": {
+  "abbr": "AI",
+  "definition": "",
+  "docs": "36",
+  "full": "artificial intelligence",
+  "source": ""
+ },
+ "alua": {
+  "abbr": "ALUA",
+  "definition": "",
+  "docs": "45",
+  "full": "asymmetric logical unit access",
+  "source": ""
+ },
+ "ams": {
+  "abbr": "AMS",
+  "definition": "",
+  "docs": "22",
+  "full": "active management system",
+  "source": ""
+ },
+ "ana": {
+  "abbr": "ANA",
+  "definition": "",
+  "docs": "6",
+  "full": "asymmetric namespace access",
+  "source": ""
+ },
+ "ansi": {
+  "abbr": "ANSI",
+  "definition": "",
+  "docs": "5",
+  "full": "american national standards institute",
+  "source": ""
+ },
+ "aoc": {
+  "abbr": "AOC",
+  "definition": "",
+  "docs": "3",
+  "full": "active optical cable",
+  "source": ""
+ },
+ "apd": {
+  "abbr": "APD",
+  "definition": "",
+  "docs": "3",
+  "full": "all paths down",
+  "source": ""
+ },
+ "api": {
+  "abbr": "API",
+  "definition": "",
+  "docs": "64",
+  "full": "application programming interface",
+  "source": ""
+ },
+ "arp": {
+  "abbr": "ARP",
+  "definition": "A protocol that dynamically maps an IP address to a network adapter address in a local area network.",
+  "full": "Address Resolution Protocol",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "ascii": {
+  "abbr": "ASCII",
+  "definition": "",
+  "docs": "6",
+  "full": "american standard code for information interchange",
+  "source": ""
+ },
+ "asic": {
+  "abbr": "ASIC",
+  "definition": "",
+  "docs": "4",
+  "full": "application-specific integrated circuit",
+  "source": ""
+ },
+ "asl": {
+  "abbr": "ASL",
+  "definition": "",
+  "docs": "8",
+  "full": "array support library",
+  "source": ""
+ },
+ "asp": {
+  "abbr": "ASP",
+  "definition": "",
+  "docs": "3",
+  "full": "auxiliary storage pool",
+  "source": ""
+ },
+ "atm": {
+  "abbr": "ATM",
+  "definition": "",
+  "docs": "6",
+  "full": "asynchronous transfer mode",
+  "source": ""
+ },
+ "ats": {
+  "abbr": "ATS",
+  "definition": "",
+  "docs": "5",
+  "full": "atomic test and set",
+  "source": ""
+ },
+ "aws": {
+  "abbr": "AWS",
+  "definition": "",
+  "docs": "80",
+  "full": "amazon web services",
+  "source": ""
+ },
+ "bbu": {
+  "abbr": "BBU",
+  "definition": "",
+  "docs": "8",
+  "full": "battery back-up",
+  "source": ""
+ },
+ "bc": {
+  "abbr": "BC",
+  "definition": "",
+  "docs": "5",
+  "full": "business continuity",
+  "source": ""
+ },
+ "ber": {
+  "abbr": "BER",
+  "definition": "",
+  "docs": "3",
+  "full": "bit error ratio",
+  "source": ""
+ },
+ "ca": {
+  "abbr": "CA",
+  "definition": "",
+  "docs": "188",
+  "full": "certificate authority",
+  "source": ""
+ },
+ "cadf": {
+  "abbr": "CADF",
+  "definition": "",
+  "docs": "24",
+  "full": "cloud auditing data federation",
+  "source": ""
+ },
+ "cbc": {
+  "abbr": "CBC",
+  "definition": "",
+  "docs": "3",
+  "full": "cipher block chaining",
+  "source": ""
+ },
+ "ccl": {
+  "abbr": "CCL",
+  "definition": "",
+  "docs": "8",
+  "full": "command console lun",
+  "source": ""
+ },
+ "ccu": {
+  "abbr": "CCU",
+  "definition": "",
+  "docs": "9",
+  "full": "concurrent code upgrade",
+  "source": ""
+ },
+ "cdm": {
+  "abbr": "CDM",
+  "definition": "",
+  "docs": "3",
+  "full": "copy data management",
+  "source": ""
+ },
+ "cec": {
+  "abbr": "CEC",
+  "definition": "",
+  "docs": "4",
+  "full": "cluster error code",
+  "source": ""
+ },
+ "cf": {
+  "abbr": "CF",
+  "definition": "",
+  "docs": "8",
+  "full": "control framework",
+  "source": ""
+ },
+ "cg": {
+  "abbr": "CG",
+  "definition": "",
+  "docs": "16",
+  "full": "consistency group",
+  "source": ""
+ },
+ "chap": {
+  "abbr": "CHAP",
+  "definition": "An authentication protocol that protects against eavesdropping by encrypting the user name and password.",
+  "full": "Challenge Handshake Authentication Protocol",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "cifs": {
+  "abbr": "CIFS",
+  "definition": "A protocol that manages shared, remote file access for applications to files, printers,",
+  "full": "Common Internet File System",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "cim": {
+  "abbr": "CIM",
+  "definition": "An implementation-neutral, object-oriented schema for describing network management or systems management information. The Distributed Management Task Force (DMTF) develops and maintains CIM specifications.",
+  "full": "Common Information Model",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "cimom": {
+  "abbr": "CIMOM",
+  "definition": "The common conceptual framework for data management that receives, validates, and authenticates the CIM requests from the client application. It then directs the requests to the appropriate component or service provider.",
+  "full": "CIM object manager",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "ckd": {
+  "abbr": "CKD",
+  "definition": "1. A data recording format that uses self-defining record formats in which each record on a volume is represented by up to three fields: a count field identifying the record and specifying its format, an optional key field that can be used to identify the data area contents, and an optional data fie",
+  "full": "count key data",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "ckd record": {
+  "abbr": "CKD record",
+  "definition": "See data record.",
+  "full": "count-key-data record",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "cli": {
+  "abbr": "CLI",
+  "definition": "A computer interface in which the input and output are text based.",
+  "full": "command-line interface",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "cma": {
+  "abbr": "CMA",
+  "definition": "",
+  "docs": "74",
+  "full": "cable management arm",
+  "source": ""
+ },
+ "cmos": {
+  "abbr": "CMOS",
+  "definition": "",
+  "docs": "10",
+  "full": "complementary metal-oxide semiconductor",
+  "source": ""
+ },
+ "cpld": {
+  "abbr": "CPLD",
+  "definition": "",
+  "docs": "12",
+  "full": "complex programmable logic device",
+  "source": ""
+ },
+ "cpu": {
+  "abbr": "CPU",
+  "definition": "",
+  "docs": "4",
+  "full": "central processing unit",
+  "source": ""
+ },
+ "cr": {
+  "abbr": "CR",
+  "definition": "",
+  "docs": "13",
+  "full": "compression ratio",
+  "source": ""
+ },
+ "crc": {
+  "abbr": "CRC",
+  "definition": "",
+  "docs": "7",
+  "full": "cyclic redundancy check",
+  "source": ""
+ },
+ "cru": {
+  "abbr": "CRU",
+  "definition": "An assembly or part that can be replaced in its entirety by a user when any one of its components fails.",
+  "full": "customer-replaceable unit",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "csi": {
+  "abbr": "CSI",
+  "definition": "",
+  "docs": "15",
+  "full": "container storage interface",
+  "source": ""
+ },
+ "csm": {
+  "abbr": "CSM",
+  "definition": "",
+  "docs": "16",
+  "full": "copy services manager",
+  "source": ""
+ },
+ "csp": {
+  "abbr": "CSP",
+  "definition": "",
+  "docs": "16",
+  "full": "certified service parts",
+  "source": ""
+ },
+ "csr": {
+  "abbr": "CSR",
+  "definition": "",
+  "docs": "43",
+  "full": "certificate signing request",
+  "source": ""
+ },
+ "csv": {
+  "abbr": "CSV",
+  "definition": "",
+  "docs": "33",
+  "full": "comma-separated value",
+  "source": ""
+ },
+ "cv": {
+  "abbr": "CV",
+  "definition": "",
+  "docs": "9",
+  "full": "change volume",
+  "source": ""
+ },
+ "cwdm": {
+  "abbr": "CWDM",
+  "definition": "",
+  "docs": "18",
+  "full": "coarse wavelength division multiplexing",
+  "source": ""
+ },
+ "da": {
+  "abbr": "DA",
+  "definition": "",
+  "docs": "8",
+  "full": "device adapter",
+  "source": ""
+ },
+ "dac": {
+  "abbr": "DAC",
+  "definition": "",
+  "docs": "5",
+  "full": "direct attach copper",
+  "source": ""
+ },
+ "dap": {
+  "abbr": "DAP",
+  "definition": "",
+  "docs": "4",
+  "full": "directory access protocol",
+  "source": ""
+ },
+ "dbcs": {
+  "abbr": "DBCS",
+  "definition": "",
+  "docs": "26",
+  "full": "double-byte character set",
+  "source": ""
+ },
+ "ddm": {
+  "abbr": "DDM",
+  "definition": "",
+  "docs": "4",
+  "full": "disk drive module",
+  "source": ""
+ },
+ "des": {
+  "abbr": "DES",
+  "definition": "",
+  "docs": "3",
+  "full": "data encryption standard",
+  "source": ""
+ },
+ "dhcp": {
+  "abbr": "DHCP",
+  "definition": "",
+  "docs": "49",
+  "full": "dynamic host configuration protocol",
+  "source": ""
+ },
+ "dif": {
+  "abbr": "DIF",
+  "definition": "",
+  "docs": "6",
+  "full": "data integrity field",
+  "source": ""
+ },
+ "dimm": {
+  "abbr": "DIMM",
+  "definition": "A small circuit board with memory-integrated circuits containing signal and power pins on both sides of the board.",
+  "full": "dual inline memory module",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "dma": {
+  "abbr": "DMA",
+  "definition": "",
+  "docs": "14",
+  "full": "direct memory access",
+  "source": ""
+ },
+ "dmp": {
+  "abbr": "DMP",
+  "definition": "",
+  "docs": "44",
+  "full": "directed maintenance procedure",
+  "source": ""
+ },
+ "dmtf": {
+  "abbr": "DMTF",
+  "definition": "An alliance of computer vendors that was convened to define streamlined management of the diverse operating systems commonly found in an enterprise.",
+  "full": "Distributed Management Task Force",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "dn": {
+  "abbr": "DN",
+  "definition": "",
+  "docs": "60",
+  "full": "distinguished name",
+  "source": ""
+ },
+ "dns": {
+  "abbr": "DNS",
+  "definition": "A server program that supplies name-to-address conversion by mapping domain names to IP addresses.",
+  "full": "domain name server",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "dora": {
+  "abbr": "DORA",
+  "definition": "",
+  "docs": "3",
+  "full": "digital operational resilience act",
+  "source": ""
+ },
+ "dp": {
+  "abbr": "DP",
+  "definition": "",
+  "docs": "4",
+  "full": "dew point",
+  "source": ""
+ },
+ "dpa": {
+  "abbr": "DPA",
+  "definition": "",
+  "docs": "5",
+  "full": "data placement advisor",
+  "source": ""
+ },
+ "dpi": {
+  "abbr": "DPI",
+  "definition": "",
+  "docs": "4",
+  "full": "distributed power interconnect",
+  "source": ""
+ },
+ "dr": {
+  "abbr": "DR",
+  "definition": "",
+  "docs": "156",
+  "full": "disaster recovery",
+  "source": ""
+ },
+ "draid": {
+  "abbr": "DRAID",
+  "definition": "",
+  "docs": "16",
+  "full": "distributed redundant array of independent disks",
+  "source": ""
+ },
+ "dram": {
+  "abbr": "DRAM",
+  "definition": "Storage in which the cells require repetitive application of control signals to retain stored data.",
+  "full": "dynamic random access memory",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "dret": {
+  "abbr": "DRET",
+  "definition": "",
+  "docs": "34",
+  "full": "data reduction estimation tool",
+  "source": ""
+ },
+ "drp": {
+  "abbr": "DRP",
+  "definition": "",
+  "docs": "58",
+  "full": "data reduction pools",
+  "source": ""
+ },
+ "drs": {
+  "abbr": "DRS",
+  "definition": "",
+  "docs": "8",
+  "full": "distributed resource scheduler",
+  "source": ""
+ },
+ "dsfa": {
+  "abbr": "DSFA",
+  "definition": "",
+  "docs": "6",
+  "full": "data storage feature activation",
+  "source": ""
+ },
+ "dtr": {
+  "abbr": "DTR",
+  "definition": "",
+  "docs": "6",
+  "full": "data transfer rate",
+  "source": ""
+ },
+ "dwdm": {
+  "abbr": "DWDM",
+  "definition": "A technology that places many optical signals onto one single-mode fiber using slightly different optical frequencies. DWDM enables many data streams to be transferred in parallel.",
+  "full": "dense wavelength division multiplexing",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "dwpd": {
+  "abbr": "DWPD",
+  "definition": "",
+  "docs": "18",
+  "full": "drive writes per day",
+  "source": ""
+ },
+ "ebs": {
+  "abbr": "EBS",
+  "definition": "",
+  "docs": "16",
+  "full": "elastic block store",
+  "source": ""
+ },
+ "ec": {
+  "abbr": "EC",
+  "definition": "An update to a machine, part, or program. Each EC for a given unit is assigned a unique number referred to as an EC level or EC number.",
+  "full": "engineering change",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "ecc": {
+  "abbr": "ECC",
+  "definition": "",
+  "docs": "5",
+  "full": "error correcting code",
+  "source": ""
+ },
+ "eckd": {
+  "abbr": "ECKD",
+  "definition": "An extension of the count-key-data (CKD) architecture. It includes additional commands that can be used to improve performance.",
+  "full": "extended count key data",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "ecs": {
+  "abbr": "ECS",
+  "definition": "",
+  "docs": "30",
+  "full": "enterprise class support",
+  "source": ""
+ },
+ "edar": {
+  "abbr": "EDAR",
+  "definition": "",
+  "docs": "10",
+  "full": "encryption of data at rest",
+  "source": ""
+ },
+ "edsff": {
+  "abbr": "EDSFF",
+  "definition": "",
+  "docs": "6",
+  "full": "enterprise and datacenter standard form factor",
+  "source": ""
+ },
+ "eia": {
+  "abbr": "EIA",
+  "definition": "An organization of electronics manufacturers that advances the technological growth of the industry, represents the views of its members, and develops industry standards.",
+  "full": "Electronic Industries Alliance",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "ent": {
+  "abbr": "ENT",
+  "definition": "",
+  "docs": "5",
+  "full": "enterprise",
+  "source": ""
+ },
+ "erp": {
+  "abbr": "ERP",
+  "definition": "",
+  "docs": "25",
+  "full": "error recovery procedure",
+  "source": ""
+ },
+ "esc": {
+  "abbr": "ESC",
+  "definition": "",
+  "docs": "25",
+  "full": "enhanced stretched cluster",
+  "source": ""
+ },
+ "escc": {
+  "abbr": "ESCC",
+  "definition": "",
+  "docs": "8",
+  "full": "emea storage competence center",
+  "source": ""
+ },
+ "esm": {
+  "abbr": "ESM",
+  "definition": "",
+  "docs": "5",
+  "full": "enclosure services manager",
+  "source": ""
+ },
+ "esr": {
+  "abbr": "ESR",
+  "definition": "",
+  "docs": "8",
+  "full": "extended support release",
+  "source": ""
+ },
+ "ets": {
+  "abbr": "ETS",
+  "definition": "",
+  "docs": "52",
+  "full": "enhanced transmission selection",
+  "source": ""
+ },
+ "eui": {
+  "abbr": "EUI",
+  "definition": "A unique iSCSI name that identifies an iSCSI target adapter or an iSCSI initiator adapter as defined by the iSCSI standard (RFC 3722).",
+  "full": "extended unique identifier",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "fb": {
+  "abbr": "FB",
+  "definition": "See fixed-block architecture.",
+  "full": "fixed block",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "fba": {
+  "abbr": "FBA",
+  "definition": "An architecture for a virtual device that specifies the format of and access mechanisms for the virtual data units on the device. The virtual data unit is a block. All blocks on the device are the same size (fixed size). The system can access them independently. See also data record, storage archite",
+  "full": "fixed-block architecture",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "fc": {
+  "abbr": "FC",
+  "definition": "A technology for transmitting data between computer devices. It is especially suited for attaching computer servers to shared storage devices and for interconnecting storage controllers and drives. See also zoning.",
+  "full": "Fibre Channel",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "fc-al": {
+  "abbr": "FC-AL",
+  "definition": "An implementation of the Fibre Channel standards that uses a ring topology for the communication fabric; refer to American National Standards Institute (ANSI) INCITS 272-1996, (R2001). In this topology, two or more Fibre Channel end points are interconnected through a looped interface.",
+  "full": "Fibre Channel Arbitrated Loop",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "fcc": {
+  "abbr": "FCC",
+  "definition": "",
+  "docs": "28",
+  "full": "federal communications commission",
+  "source": ""
+ },
+ "fcf": {
+  "abbr": "FCF",
+  "definition": "",
+  "docs": "8",
+  "full": "fibre channel forwarder",
+  "source": "https://www.ibm.com/docs/en/sanvolumecontroller/9.2.0?topic=reference-1450"
+ },
+ "fcia": {
+  "abbr": "FCIA",
+  "definition": "",
+  "docs": "3",
+  "full": "fibre channel industry association",
+  "source": ""
+ },
+ "fcip": {
+  "abbr": "FCIP",
+  "definition": "A network storage technology that combines the features of the Fibre Channel Protocol and the Internet Protocol (IP) to connect distributed SANs over large distances.",
+  "full": "Fibre Channel over IP",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "fcm": {
+  "abbr": "FCM",
+  "definition": "",
+  "docs": "12",
+  "full": "flash core modules",
+  "source": ""
+ },
+ "fcoe": {
+  "abbr": "FCOE",
+  "definition": "",
+  "docs": "28",
+  "full": "fibre channel over ethernet",
+  "source": ""
+ },
+ "fcp": {
+  "abbr": "FCP",
+  "definition": "The serial SCSI command protocol used on Fibre Channel networks. See also open system.",
+  "full": "Fibre Channel Protocol",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "fdmi": {
+  "abbr": "FDMI",
+  "definition": "",
+  "docs": "46",
+  "full": "fabric device management interface",
+  "source": ""
+ },
+ "fec": {
+  "abbr": "FEC",
+  "definition": "",
+  "docs": "5",
+  "full": "forward error correction",
+  "source": ""
+ },
+ "fhd": {
+  "abbr": "FHD",
+  "definition": "",
+  "docs": "4",
+  "full": "fire hose dump",
+  "source": ""
+ },
+ "fib": {
+  "abbr": "FIB",
+  "definition": "",
+  "docs": "14",
+  "full": "fan interface board",
+  "source": ""
+ },
+ "ficon": {
+  "abbr": "FICON",
+  "definition": "A Fibre Channel communication protocol designed for IBM mainframe computers and peripherals.",
+  "full": "Fibre Channel connection",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "fips": {
+  "abbr": "FIPS",
+  "definition": "",
+  "docs": "8",
+  "full": "federal information processing standards",
+  "source": ""
+ },
+ "fpin": {
+  "abbr": "FPIN",
+  "definition": "",
+  "docs": "6",
+  "full": "fabric performance impact notification",
+  "source": ""
+ },
+ "fpma": {
+  "abbr": "FPMA",
+  "definition": "",
+  "docs": "8",
+  "full": "fabric provided mac address",
+  "source": ""
+ },
+ "fqdn": {
+  "abbr": "FQDN",
+  "definition": "",
+  "docs": "81",
+  "full": "fully qualified domain name",
+  "source": ""
+ },
+ "fru": {
+  "abbr": "FRU",
+  "definition": "An assembly that is replaced in its entirety when any one of its components fails.",
+  "full": "field-replaceable unit",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "fs": {
+  "abbr": "FS",
+  "definition": "A collection of files and certain attributes associated with those files.",
+  "full": "file system",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "fsw": {
+  "abbr": "FSW",
+  "definition": "",
+  "docs": "8",
+  "full": "full stride write",
+  "source": ""
+ },
+ "ftp": {
+  "abbr": "FTP",
+  "definition": "In TCP/IP, an application layer protocol that uses TCP and Telnet services to transfer bulk-data files between machines or hosts.",
+  "full": "File Transfer Protocol",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "ga": {
+  "abbr": "GA",
+  "definition": "",
+  "docs": "7",
+  "full": "generally available",
+  "source": ""
+ },
+ "gb": {
+  "abbr": "GB",
+  "definition": "For processor storage, real and virtual storage, and channel volume, two to the power of 30 or 1,073,741,824 bytes. For disk storage capacity and communications volume, 1,000,000,000 bytes.",
+  "full": "gigabyte",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "gbic": {
+  "abbr": "GBIC",
+  "definition": "An encoding/decoding device that is a class-1 laser component assembly with transmitting and receiving receptacles that connect to fiber-optic cables. GBICs perform a serial optical-to-electrical and electrical-to-optical conversion of the signal. The GBICs in the switch can be hot-swapped.",
+  "full": "gigabit interface converter",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "gc": {
+  "abbr": "GC",
+  "definition": "",
+  "docs": "10",
+  "full": "garbage collection",
+  "source": ""
+ },
+ "gdpr": {
+  "abbr": "GDPR",
+  "definition": "",
+  "docs": "14",
+  "full": "general data protection regulation",
+  "source": ""
+ },
+ "gfc": {
+  "abbr": "GFC",
+  "definition": "",
+  "docs": "4",
+  "full": "gigabit fibre channel",
+  "source": ""
+ },
+ "gm": {
+  "abbr": "GM",
+  "definition": "",
+  "docs": "72",
+  "full": "global mirror",
+  "source": ""
+ },
+ "gmcv": {
+  "abbr": "GMCV",
+  "definition": "",
+  "docs": "52",
+  "full": "global mirror with change volumes",
+  "source": ""
+ },
+ "gpfs": {
+  "abbr": "GPFS",
+  "definition": "A high-performance shared-disk file system that can provide data access from nodes in a clustered system environment.",
+  "full": "General Parallel File System",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "gui": {
+  "abbr": "GUI",
+  "definition": "A computer interface that presents a visual metaphor of a real-world scene, often of a desktop, by combining high-resolution graphics, pointing devices, menu bars and other menus, overlapping windows, icons and the object-action relationship.",
+  "full": "graphical user interface",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "ha": {
+  "abbr": "HA",
+  "definition": "",
+  "docs": "318",
+  "full": "high availability",
+  "source": ""
+ },
+ "hadr": {
+  "abbr": "HADR",
+  "definition": "",
+  "docs": "14",
+  "full": "high availability and disaster recovery",
+  "source": ""
+ },
+ "hba": {
+  "abbr": "HBA",
+  "definition": "An interface card that connects a host bus, such as a peripheral component interconnect (PCI) bus, to the storage area network.",
+  "full": "host bus adapter",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "hcm": {
+  "abbr": "HCM",
+  "definition": "",
+  "docs": "8",
+  "full": "host connectivity manager",
+  "source": ""
+ },
+ "hcp": {
+  "abbr": "HCP",
+  "definition": "",
+  "docs": "14",
+  "full": "hearing conservation program",
+  "source": ""
+ },
+ "hd": {
+  "abbr": "HD",
+  "definition": "",
+  "docs": "6",
+  "full": "high density",
+  "source": ""
+ },
+ "hdd": {
+  "abbr": "HDD",
+  "definition": "",
+  "docs": "21",
+  "full": "hard disk drive",
+  "source": ""
+ },
+ "hds": {
+  "abbr": "HDS",
+  "definition": "",
+  "docs": "8",
+  "full": "hitachi data systems",
+  "source": ""
+ },
+ "hic": {
+  "abbr": "HIC",
+  "definition": "",
+  "docs": "10",
+  "full": "host interface card",
+  "source": ""
+ },
+ "hipaa": {
+  "abbr": "HIPAA",
+  "definition": "",
+  "docs": "5",
+  "full": "health insurance portability and accountability act",
+  "source": ""
+ },
+ "hmc": {
+  "abbr": "HMC",
+  "definition": "A system that controls managed systems, including the management of logical partitions and use of Capacity Upgrade on Demand. Using service applications, the HMC communicates with managed systems to detect and consolidate information, which can then be sent for analysis.",
+  "full": "Hardware Management Console",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "hpc": {
+  "abbr": "HPC",
+  "definition": "",
+  "docs": "3",
+  "full": "high-performance computing",
+  "source": ""
+ },
+ "hpp": {
+  "abbr": "HPP",
+  "definition": "",
+  "docs": "8",
+  "full": "high performance path",
+  "source": ""
+ },
+ "htm": {
+  "abbr": "HTM",
+  "definition": "",
+  "docs": "8",
+  "full": "high temperature mode",
+  "source": ""
+ },
+ "https": {
+  "abbr": "HTTPS",
+  "definition": "An Internet protocol that is used by web servers and web browsers to transfer and display hypermedia documents securely across the Internet.",
+  "full": "Hypertext Transfer Protocol Secure",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "i/o": {
+  "abbr": "I/O",
+  "definition": "Pertaining to a device, process, channel, or communication path involved in data input, data output, or both.",
+  "full": "input/output",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "iam": {
+  "abbr": "IAM",
+  "definition": "",
+  "docs": "38",
+  "full": "identity and access management",
+  "source": ""
+ },
+ "iana": {
+  "abbr": "IANA",
+  "definition": "",
+  "docs": "8",
+  "full": "internet assigned numbers authority",
+  "source": ""
+ },
+ "icl": {
+  "abbr": "ICL",
+  "definition": "",
+  "docs": "4",
+  "full": "inter-chassis links",
+  "source": ""
+ },
+ "id": {
+  "abbr": "ID",
+  "definition": "A sequence of bits or characters that identifies a user, program, device, or system to another user, program, device, or system.",
+  "full": "identifier",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "ida": {
+  "abbr": "IDA",
+  "definition": "",
+  "docs": "5",
+  "full": "information dispersal algorithms",
+  "source": ""
+ },
+ "ieee": {
+  "abbr": "IEEE",
+  "definition": "",
+  "docs": "4",
+  "full": "institute of electrical and electronics engineers",
+  "source": ""
+ },
+ "ifs": {
+  "abbr": "IFS",
+  "definition": "",
+  "docs": "7",
+  "full": "integrated file system",
+  "source": ""
+ },
+ "ike": {
+  "abbr": "IKE",
+  "definition": "",
+  "docs": "8",
+  "full": "internet key exchange",
+  "source": ""
+ },
+ "ikm": {
+  "abbr": "IKM",
+  "definition": "",
+  "docs": "20",
+  "full": "internal key management",
+  "source": ""
+ },
+ "iml": {
+  "abbr": "IML",
+  "definition": "The loading of microcode from a storage medium into memory.",
+  "full": "initial microcode load",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "imm": {
+  "abbr": "IMM",
+  "definition": "",
+  "docs": "28",
+  "full": "integrated management module",
+  "source": ""
+ },
+ "iops": {
+  "abbr": "IOPS",
+  "definition": "A standard computing benchmark used to determine the best configuration settings for servers.",
+  "full": "input/output operations per second",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "ip": {
+  "abbr": "IP",
+  "definition": "A protocol that routes data through a network or interconnected networks. This protocol acts as an intermediary between the higher protocol layers and the physical network.",
+  "full": "Internet Protocol",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "ipl": {
+  "abbr": "IPL",
+  "definition": "",
+  "docs": "19",
+  "full": "initial program load",
+  "source": ""
+ },
+ "iqn": {
+  "abbr": "IQN",
+  "definition": "A unique name that identifies an iSCSI target adapter or an iSCSI initiator adapter as defined by the iSCSI standard (RFC 3722).",
+  "full": "iSCSI qualified name",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "iscsi": {
+  "abbr": "iSCSI",
+  "definition": "An IP-based standard for linking data storage devices over a network and transferring data by carrying SCSI commands over IP networks. See also Small Computer System Interface.",
+  "full": "Internet Small Computer System Interface",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "isds": {
+  "abbr": "ISDS",
+  "definition": "",
+  "docs": "8",
+  "full": "ibm security directory server",
+  "source": ""
+ },
+ "isi": {
+  "abbr": "ISI",
+  "definition": "",
+  "docs": "6",
+  "full": "ibm storage insights",
+  "source": ""
+ },
+ "isl": {
+  "abbr": "ISL",
+  "definition": "The physical connection that carries a protocol for interconnecting multiple routers and switches in a storage area network (SAN).",
+  "full": "inter-switch link",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "isns protocol": {
+  "abbr": "iSNS Protocol",
+  "definition": "A protocol that is used by a host system to manage iSCSI targets and iSCSI discovery. iSCSI initiators use the iSNS Protocol to locate the appropriate storage resources.",
+  "full": "Internet Storage Name Service Protocol",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "itso": {
+  "abbr": "ITSO",
+  "definition": "",
+  "docs": "5",
+  "full": "international technical support organization",
+  "source": ""
+ },
+ "jbod": {
+  "abbr": "JBOD",
+  "definition": "Hard disks that haven't been configured according to the RAID system to increase fault tolerance and improve data access performance.",
+  "full": "just a bunch of disks",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "jfs2": {
+  "abbr": "JFS2",
+  "definition": "",
+  "docs": "7",
+  "full": "journaled file system",
+  "source": ""
+ },
+ "kmip": {
+  "abbr": "KMIP",
+  "definition": "",
+  "docs": "59",
+  "full": "key management interoperability protocol",
+  "source": ""
+ },
+ "lan": {
+  "abbr": "LAN",
+  "definition": "",
+  "docs": "17",
+  "full": "local area network",
+  "source": ""
+ },
+ "lba": {
+  "abbr": "LBA",
+  "definition": "The block number on a disk.",
+  "full": "logical block address",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "ldap": {
+  "abbr": "LDAP",
+  "definition": "An open protocol that uses TCP/IP to provide access to directories that support an X.500 model and that does not incur the resource requirements of the more complex X.500 Directory Access Protocol (DAP). For example, LDAP can be used to locate people, organizations, and other resources in an Interne",
+  "full": "Lightweight Directory Access Protocol",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "led": {
+  "abbr": "LED",
+  "definition": "A semiconductor chip that gives off visible or infrared light when activated.",
+  "full": "light-emitting diode",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "lff": {
+  "abbr": "LFF",
+  "definition": "",
+  "docs": "62",
+  "full": "large form factor",
+  "source": ""
+ },
+ "lic": {
+  "abbr": "LIC",
+  "definition": "",
+  "docs": "12",
+  "full": "licensed internal code",
+  "source": ""
+ },
+ "lldp": {
+  "abbr": "LLDP",
+  "definition": "",
+  "docs": "5",
+  "full": "link layer discovery protocol",
+  "source": ""
+ },
+ "lmc": {
+  "abbr": "LMC",
+  "definition": "",
+  "docs": "4",
+  "full": "licensed machine code",
+  "source": ""
+ },
+ "lpm": {
+  "abbr": "LPM",
+  "definition": "",
+  "docs": "15",
+  "full": "live partition mobility",
+  "source": ""
+ },
+ "lpt": {
+  "abbr": "LPT",
+  "definition": "",
+  "docs": "3",
+  "full": "logical to physical table",
+  "source": ""
+ },
+ "lrc": {
+  "abbr": "LRC",
+  "definition": "A method of error-checking during data transfer that involves checking parity on a row of binary digits that are members of a set that form a matrix.",
+  "full": "longitudinal redundancy check",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "lru": {
+  "abbr": "LRU",
+  "definition": "Pertaining to an algorithm used to identify and make available the cache space that contains the data that was least recently used.",
+  "full": "least recently used",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "lsa": {
+  "abbr": "LSA",
+  "definition": "",
+  "docs": "27",
+  "full": "log structured array",
+  "source": ""
+ },
+ "lts": {
+  "abbr": "LTS",
+  "definition": "",
+  "docs": "8",
+  "full": "long term support",
+  "source": ""
+ },
+ "lu": {
+  "abbr": "LU",
+  "definition": "An entity to which Small Computer System Interface (SCSI) commands are addressed, such as a volume or managed disk (MDisk).",
+  "full": "logical unit",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "lun": {
+  "abbr": "LUN",
+  "definition": "In the Small Computer System Interface (SCSI) standard, a unique identifier used to differentiate devices, each of which is a logical unit (LU).",
+  "full": "logical unit number",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "lv": {
+  "abbr": "LV",
+  "definition": "",
+  "docs": "12",
+  "full": "logical volume",
+  "source": ""
+ },
+ "lvm": {
+  "abbr": "LVM",
+  "definition": "",
+  "docs": "46",
+  "full": "logical volume manager",
+  "source": ""
+ },
+ "lw": {
+  "abbr": "LW",
+  "definition": "",
+  "docs": "15",
+  "full": "long-wave",
+  "source": ""
+ },
+ "lz": {
+  "abbr": "LZ",
+  "definition": "",
+  "docs": "6",
+  "full": "lempel-ziv",
+  "source": ""
+ },
+ "mac": {
+  "abbr": "MAC",
+  "definition": "In networking, the lower of two sublayers of the Open Systems Interconnection model data link layer. The MAC sublayer handles access to shared media, such as whether token passing or contention will be used.",
+  "full": "Media Access Control",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "mapluns": {
+  "abbr": "MAPLUNS",
+  "definition": "",
+  "docs": "8",
+  "full": "mapping",
+  "source": ""
+ },
+ "mb": {
+  "abbr": "MB",
+  "definition": "For processor storage, real and virtual storage, and channel volume, 2 to the 20th power or 1,048,576 bytes. For disk storage capacity and communications volume, 1,000,000 bytes.",
+  "full": "megabyte",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "mbps": {
+  "abbr": "MBps",
+  "definition": "A unit of data transfer rate equal to 1024 * 1024 bytes.",
+  "full": "megabytes per second",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "mdisk": {
+  "abbr": "MDisk",
+  "definition": "A Small Computer System Interface (SCSI) logical unit (LU) that a Redundant Array of Independent Disks (RAID) controller provides and a clustered system manages. The MDisk is not visible to host systems on the storage area network (SAN).",
+  "full": "managed disk",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "mes": {
+  "abbr": "MES",
+  "definition": "",
+  "docs": "3",
+  "full": "miscellaneous equipment specification",
+  "source": ""
+ },
+ "mfa": {
+  "abbr": "MFA",
+  "definition": "",
+  "docs": "4",
+  "full": "multi-factor authentication",
+  "source": ""
+ },
+ "mib": {
+  "abbr": "MIB",
+  "definition": "",
+  "docs": "21",
+  "full": "management information base",
+  "source": ""
+ },
+ "mm": {
+  "abbr": "MM",
+  "definition": "",
+  "docs": "63",
+  "full": "metro mirror",
+  "source": ""
+ },
+ "mof": {
+  "abbr": "MOF",
+  "definition": "A language for defining Common Information Model (CIM) schemas.",
+  "full": "Managed Object Format",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "mrpd": {
+  "abbr": "MRPD",
+  "definition": "",
+  "docs": "14",
+  "full": "machine readable product data",
+  "source": ""
+ },
+ "mru": {
+  "abbr": "MRU",
+  "definition": "",
+  "docs": "5",
+  "full": "most recently used",
+  "source": ""
+ },
+ "mt": {
+  "abbr": "MT",
+  "definition": "",
+  "docs": "18",
+  "full": "machine type",
+  "source": ""
+ },
+ "mtbf": {
+  "abbr": "MTBF",
+  "definition": "",
+  "docs": "10",
+  "full": "mean time between failures",
+  "source": ""
+ },
+ "mtm": {
+  "abbr": "MTM",
+  "definition": "",
+  "docs": "49",
+  "full": "machine type and model",
+  "source": ""
+ },
+ "mtu": {
+  "abbr": "MTU",
+  "definition": "",
+  "docs": "70",
+  "full": "maximum transmission unit",
+  "source": ""
+ },
+ "naa": {
+  "abbr": "NAA",
+  "definition": "",
+  "docs": "6",
+  "full": "network address authority",
+  "source": ""
+ },
+ "nas": {
+  "abbr": "NAS",
+  "definition": "A task-optimized storage device directly attached to a network that operates independently of the general-purpose file servers.",
+  "full": "network-attached storage",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "nat": {
+  "abbr": "NAT",
+  "definition": "",
+  "docs": "36",
+  "full": "network address translation",
+  "source": ""
+ },
+ "ndvm": {
+  "abbr": "NDVM",
+  "definition": "",
+  "docs": "24",
+  "full": "non-disruptive volume move",
+  "source": ""
+ },
+ "nec": {
+  "abbr": "NEC",
+  "definition": "",
+  "docs": "4",
+  "full": "node error code",
+  "source": ""
+ },
+ "nfs": {
+  "abbr": "NFS",
+  "definition": "A protocol that allows a computer to access files over a network as if they were on its local disks.",
+  "full": "Network File System",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "nic": {
+  "abbr": "NIC",
+  "definition": "Hardware that provides the interface control between system main storage and external high-speed link (HSL) ports.",
+  "full": "network interface controller",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "nm": {
+  "abbr": "NM",
+  "definition": "",
+  "docs": "8",
+  "full": "newton meters",
+  "source": ""
+ },
+ "nmp": {
+  "abbr": "NMP",
+  "definition": "",
+  "docs": "31",
+  "full": "native multipathing plug-in",
+  "source": ""
+ },
+ "nms": {
+  "abbr": "NMS",
+  "definition": "",
+  "docs": "4",
+  "full": "network management system",
+  "source": ""
+ },
+ "npiv": {
+  "abbr": "NPIV",
+  "definition": "",
+  "docs": "24",
+  "full": "n-port id virtualization",
+  "source": ""
+ },
+ "nqn": {
+  "abbr": "NQN",
+  "definition": "",
+  "docs": "68",
+  "full": "nvme qualified name",
+  "source": ""
+ },
+ "nsd": {
+  "abbr": "NSD",
+  "definition": "A component for cluster-wide disk naming and access.",
+  "full": "Network Shared Disk",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "ntfs": {
+  "abbr": "NTFS",
+  "definition": "",
+  "docs": "8",
+  "full": "new technology file system",
+  "source": ""
+ },
+ "ntp": {
+  "abbr": "NTP",
+  "definition": "",
+  "docs": "99",
+  "full": "network time protocol",
+  "source": ""
+ },
+ "nvme": {
+  "abbr": "NVME",
+  "definition": "",
+  "docs": "136",
+  "full": "non-volatile memory express",
+  "source": ""
+ },
+ "obac": {
+  "abbr": "OBAC",
+  "definition": "",
+  "docs": "19",
+  "full": "object-based access control",
+  "source": ""
+ },
+ "ocp": {
+  "abbr": "OCP",
+  "definition": "",
+  "docs": "3",
+  "full": "openshift container platform",
+  "source": ""
+ },
+ "odf": {
+  "abbr": "ODF",
+  "definition": "",
+  "docs": "8",
+  "full": "openshift data foundation",
+  "source": ""
+ },
+ "odm": {
+  "abbr": "ODM",
+  "definition": "",
+  "docs": "29",
+  "full": "object data manager",
+  "source": ""
+ },
+ "os": {
+  "abbr": "OS",
+  "definition": "",
+  "docs": "12",
+  "full": "operating system",
+  "source": ""
+ },
+ "osi": {
+  "abbr": "OSI",
+  "definition": "",
+  "docs": "8",
+  "full": "open system interconnect",
+  "source": ""
+ },
+ "otp": {
+  "abbr": "OTP",
+  "definition": "",
+  "docs": "24",
+  "full": "one-time passcode",
+  "source": ""
+ },
+ "oui": {
+  "abbr": "OUI",
+  "definition": "",
+  "docs": "5",
+  "full": "organizationally unique identifier",
+  "source": ""
+ },
+ "pbha": {
+  "abbr": "PBHA",
+  "definition": "",
+  "docs": "11",
+  "full": "policy-based high availability",
+  "source": ""
+ },
+ "pbr": {
+  "abbr": "PBR",
+  "definition": "",
+  "docs": "13",
+  "full": "policy-based replication",
+  "source": ""
+ },
+ "pc": {
+  "abbr": "PC",
+  "definition": "",
+  "docs": "3",
+  "full": "personal computer",
+  "source": ""
+ },
+ "pca": {
+  "abbr": "PCA",
+  "definition": "",
+  "docs": "16",
+  "full": "production capacity allowance",
+  "source": ""
+ },
+ "pcie": {
+  "abbr": "PCIE",
+  "definition": "",
+  "docs": "23",
+  "full": "peripheral component interconnect express",
+  "source": ""
+ },
+ "pdl": {
+  "abbr": "PDL",
+  "definition": "",
+  "docs": "5",
+  "full": "permanent device loss",
+  "source": ""
+ },
+ "pdp": {
+  "abbr": "PDP",
+  "definition": "",
+  "docs": "49",
+  "full": "power distribution panel",
+  "source": ""
+ },
+ "pdu": {
+  "abbr": "PDU",
+  "definition": "",
+  "docs": "14",
+  "full": "power distribution units",
+  "source": ""
+ },
+ "pem": {
+  "abbr": "PEM",
+  "definition": "",
+  "docs": "11",
+  "full": "privacy enhanced mail",
+  "source": ""
+ },
+ "pfa": {
+  "abbr": "PFA",
+  "definition": "",
+  "docs": "4",
+  "full": "predictive failure analysis",
+  "source": "https://www.ibm.com/docs/en/sanvolumecontroller/9.2.0?topic=codes-error"
+ },
+ "pfc": {
+  "abbr": "PFC",
+  "definition": "A link-level flow control mechanism, IEEE standard 802.1Qbb. PFC operates on individual priorities. Instead of pausing all traffic on a link, PFC is used to selectively pause traffic according to its class.",
+  "full": "priority flow control",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "pib": {
+  "abbr": "PIB",
+  "definition": "",
+  "docs": "8",
+  "full": "power interposer board",
+  "source": "https://www.ibm.com/docs/en/sanvolumecontroller/9.2.0?topic=reference-1123"
+ },
+ "pkce": {
+  "abbr": "PKCE",
+  "definition": "",
+  "docs": "8",
+  "full": "proof key for code exchange",
+  "source": ""
+ },
+ "pmp": {
+  "abbr": "PMP",
+  "definition": "",
+  "docs": "28",
+  "full": "project management professional",
+  "source": ""
+ },
+ "pmr": {
+  "abbr": "PMR",
+  "definition": "",
+  "docs": "18",
+  "full": "problem management record",
+  "source": ""
+ },
+ "pms": {
+  "abbr": "PMS",
+  "definition": "",
+  "docs": "4",
+  "full": "preferred management system",
+  "source": "https://www.ibm.com/docs/en/sanvolumecontroller/9.2.0?topic=reference-4040"
+ },
+ "pool": {
+  "abbr": "pool",
+  "definition": "A collection of storage that identifies an underlying set of resources. These resources",
+  "full": "storage pool",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "post": {
+  "abbr": "POST",
+  "definition": "A series of internal diagnostic tests activated each time the system power is turned on.",
+  "full": "power-on self-test",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "ppk": {
+  "abbr": "PPK",
+  "definition": "",
+  "docs": "6",
+  "full": "putty private key",
+  "source": ""
+ },
+ "psa": {
+  "abbr": "PSA",
+  "definition": "",
+  "docs": "3",
+  "full": "pluggable storage architecture",
+  "source": ""
+ },
+ "psp": {
+  "abbr": "PSP",
+  "definition": "",
+  "docs": "4",
+  "full": "path selection policy",
+  "source": ""
+ },
+ "psu": {
+  "abbr": "PSU",
+  "definition": "A component that supplies power to other components in a system.",
+  "full": "power supply unit",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "puttygen": {
+  "abbr": "PUTTYGEN",
+  "definition": "",
+  "docs": "4",
+  "full": "putty key generator",
+  "source": ""
+ },
+ "pv": {
+  "abbr": "PV",
+  "definition": "",
+  "docs": "10",
+  "full": "physical volume",
+  "source": ""
+ },
+ "rac": {
+  "abbr": "RAC",
+  "definition": "",
+  "docs": "5",
+  "full": "real application clusters",
+  "source": ""
+ },
+ "race": {
+  "abbr": "RACE",
+  "definition": "",
+  "docs": "23",
+  "full": "random access compression engine",
+  "source": ""
+ },
+ "raid": {
+  "abbr": "RAID",
+  "definition": "A collection of two or more physical disk drives that present to the host an image of one or more logical disk drives. In the event of a physical device failure, the data can be read or regenerated from the other disk drives in the array due to data redundancy.",
+  "full": "Redundant Array of Independent Disks",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "rbac": {
+  "abbr": "RBAC",
+  "definition": "",
+  "docs": "8",
+  "full": "role-based access control",
+  "source": ""
+ },
+ "rc": {
+  "abbr": "RC",
+  "definition": "",
+  "docs": "47",
+  "full": "remote copy",
+  "source": ""
+ },
+ "rcl": {
+  "abbr": "RCL",
+  "definition": "",
+  "docs": "23",
+  "full": "remote code load",
+  "source": ""
+ },
+ "rdm": {
+  "abbr": "RDM",
+  "definition": "",
+  "docs": "4",
+  "full": "raw device mapping",
+  "source": ""
+ },
+ "rdma": {
+  "abbr": "RDMA",
+  "definition": "",
+  "docs": "90",
+  "full": "remote direct memory access",
+  "source": ""
+ },
+ "repo": {
+  "abbr": "repo",
+  "definition": "A persistent storage area for data and other application resources.",
+  "full": "repository",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "retrytimer": {
+  "abbr": "RETRYTIMER",
+  "definition": "",
+  "docs": "8",
+  "full": "retry timer",
+  "source": ""
+ },
+ "rh": {
+  "abbr": "RH",
+  "definition": "",
+  "docs": "5",
+  "full": "relative humidity",
+  "source": ""
+ },
+ "rhacm": {
+  "abbr": "RHACM",
+  "definition": "",
+  "docs": "4",
+  "full": "red hat advanced cluster management",
+  "source": "https://www.ibm.com/docs/en/sanvolumecontroller/9.2.0?topic=solution-guide"
+ },
+ "rhel": {
+  "abbr": "RHEL",
+  "definition": "",
+  "docs": "8",
+  "full": "red hat enterprise linux",
+  "source": ""
+ },
+ "ri": {
+  "abbr": "RI",
+  "definition": "",
+  "docs": "9",
+  "full": "read-intensive",
+  "source": ""
+ },
+ "roce": {
+  "abbr": "ROCE",
+  "definition": "",
+  "docs": "44",
+  "full": "rdma over converged ethernet",
+  "source": ""
+ },
+ "rpm": {
+  "abbr": "RPM",
+  "definition": "",
+  "docs": "10",
+  "full": "revolutions per minute",
+  "source": ""
+ },
+ "rpo": {
+  "abbr": "RPO",
+  "definition": "",
+  "docs": "144",
+  "full": "recovery point objective",
+  "source": ""
+ },
+ "rsa": {
+  "abbr": "RSA",
+  "definition": "",
+  "docs": "27",
+  "full": "remote support assistance",
+  "source": ""
+ },
+ "rtc": {
+  "abbr": "RTC",
+  "definition": "",
+  "docs": "32",
+  "full": "real-time compression",
+  "source": ""
+ },
+ "rto": {
+  "abbr": "RTO",
+  "definition": "",
+  "docs": "23",
+  "full": "recovery time objective",
+  "source": ""
+ },
+ "rtt": {
+  "abbr": "RTT",
+  "definition": "",
+  "docs": "50",
+  "full": "round-trip time",
+  "source": ""
+ },
+ "saml": {
+  "abbr": "SAML",
+  "definition": "",
+  "docs": "12",
+  "full": "security assertion markup language",
+  "source": ""
+ },
+ "san": {
+  "abbr": "SAN",
+  "definition": "A dedicated storage network tailored to a specific environment, combining servers, systems, storage products, networking products, software, and services.",
+  "full": "storage area network",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "sas": {
+  "abbr": "SAS",
+  "definition": "A data-transfer technology that moves data to and from computer storage devices. Serial-attached SCSI uses a point-to-point serial protocol, which replaces the traditional, parallel SCSI bus technology.",
+  "full": "serial-attached SCSI",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "sat": {
+  "abbr": "SAT",
+  "definition": "",
+  "docs": "14",
+  "full": "service assistant tool",
+  "source": ""
+ },
+ "sata": {
+  "abbr": "SATA",
+  "definition": "",
+  "docs": "21",
+  "full": "serial advanced technology attachment",
+  "source": ""
+ },
+ "sbb": {
+  "abbr": "SBB",
+  "definition": "",
+  "docs": "5",
+  "full": "storage bridge bay",
+  "source": ""
+ },
+ "sca": {
+  "abbr": "SCA",
+  "definition": "",
+  "docs": "16",
+  "full": "snapshot capacity allowance",
+  "source": ""
+ },
+ "scdm": {
+  "abbr": "SCDM",
+  "definition": "",
+  "docs": "6",
+  "full": "storage copy data management",
+  "source": ""
+ },
+ "scm": {
+  "abbr": "SCM",
+  "definition": "",
+  "docs": "78",
+  "full": "storage class memory",
+  "source": ""
+ },
+ "scp": {
+  "abbr": "SCP",
+  "definition": "The secure transfer of computer files between a local and a remote host or between two remote hosts, using the Secure Shell (SSH) protocol.",
+  "full": "Secure Copy Protocol",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "scsi": {
+  "abbr": "SCSI",
+  "definition": "An ANSI-standard electronic interface that allows personal computers to communicate with peripheral hardware, such as disk drives, tape drives, CD-ROM drives, printers, and scanners faster and more flexibly than previous interfaces. See also Internet Small Computer System Interface, open system, SCS",
+  "full": "Small Computer System Interface",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "scsi-fcp": {
+  "abbr": "SCSI-FCP",
+  "definition": "A standard that defines the protocol used to transfer Small Computer System Interface (SCSI) commands over the transport physical layer of the Fibre-Channel interface. This standard is published by ANSI as X3.269-1996.",
+  "full": "SCSI Fibre Channel Protocol",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "scu": {
+  "abbr": "SCU",
+  "definition": "",
+  "docs": "31",
+  "full": "storage capacity unit",
+  "source": ""
+ },
+ "sdd": {
+  "abbr": "SDD",
+  "definition": "",
+  "docs": "11",
+  "full": "subsystem device driver",
+  "source": ""
+ },
+ "sdddsm": {
+  "abbr": "SDDDSM",
+  "definition": "",
+  "docs": "17",
+  "full": "subsystem device driver device specific module",
+  "source": ""
+ },
+ "sddpcm": {
+  "abbr": "SDDPCM",
+  "definition": "",
+  "docs": "29",
+  "full": "subsystem device driver path control module",
+  "source": ""
+ },
+ "sds": {
+  "abbr": "SDS",
+  "definition": "",
+  "docs": "32",
+  "full": "software-defined storage",
+  "source": ""
+ },
+ "sem": {
+  "abbr": "SEM",
+  "definition": "",
+  "docs": "29",
+  "full": "secondary expander module",
+  "source": ""
+ },
+ "ses": {
+  "abbr": "SES",
+  "definition": "",
+  "docs": "8",
+  "full": "scsi enclosure services",
+  "source": ""
+ },
+ "setobjacc": {
+  "abbr": "SETOBJACC",
+  "definition": "",
+  "docs": "6",
+  "full": "set object access",
+  "source": ""
+ },
+ "sff": {
+  "abbr": "SFF",
+  "definition": "",
+  "docs": "59",
+  "full": "small form factor",
+  "source": ""
+ },
+ "sfp transceiver": {
+  "abbr": "SFP transceiver",
+  "definition": "An optical transceiver used to convert signals between optical fiber cables and switches.",
+  "full": "small-form-factor pluggable transceiver",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "sftp": {
+  "abbr": "SFTP",
+  "definition": "",
+  "docs": "92",
+  "full": "ssh file transfer protocol",
+  "source": ""
+ },
+ "si": {
+  "abbr": "SI",
+  "definition": "",
+  "docs": "31",
+  "full": "storage insights",
+  "source": ""
+ },
+ "siem": {
+  "abbr": "SIEM",
+  "definition": "",
+  "docs": "7",
+  "full": "security information and event management",
+  "source": ""
+ },
+ "sklm": {
+  "abbr": "SKLM",
+  "definition": "",
+  "docs": "20",
+  "full": "security key lifecycle manager",
+  "source": ""
+ },
+ "sla": {
+  "abbr": "SLA",
+  "definition": "",
+  "docs": "10",
+  "full": "service level agreement",
+  "source": ""
+ },
+ "slic": {
+  "abbr": "SLIC",
+  "definition": "",
+  "docs": "8",
+  "full": "system licensed internal code",
+  "source": ""
+ },
+ "slp": {
+  "abbr": "SLP",
+  "definition": "An Internet protocol that identifies and uses network hosts without having to designate a specific network host name.",
+  "full": "Service Location Protocol",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "smb": {
+  "abbr": "SMB",
+  "definition": "A protocol that manages requests and responses in a client/server environment so that clients on a network can share files, directories, and devices. See also Common Internet File System, Server Message Block 2.0.",
+  "full": "Server Message Block",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "sme": {
+  "abbr": "SME",
+  "definition": "",
+  "docs": "16",
+  "full": "subject matter expert",
+  "source": ""
+ },
+ "smi-s": {
+  "abbr": "SMI-S",
+  "definition": "A design specification developed by the Storage Networking Industry Association (SNIA) that specifies a secure and reliable interface with which storage management systems (SMSs) can identify, classify, monitor, and control physical and logical resources in a storage area network (SAN). The interfac",
+  "full": "Storage Management Initiative Specification",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "smit": {
+  "abbr": "SMIT",
+  "definition": "",
+  "docs": "8",
+  "full": "system management interface tool",
+  "source": ""
+ },
+ "smk": {
+  "abbr": "SMK",
+  "definition": "",
+  "docs": "8",
+  "full": "system master key",
+  "source": "https://www.ibm.com/docs/en/sanvolumecontroller/9.2.0?topic=reference-1051"
+ },
+ "smtp": {
+  "abbr": "SMTP",
+  "definition": "",
+  "docs": "94",
+  "full": "simple mail transfer protocol",
+  "source": ""
+ },
+ "sni": {
+  "abbr": "SNI",
+  "definition": "",
+  "docs": "24",
+  "full": "server name indication",
+  "source": ""
+ },
+ "snia": {
+  "abbr": "SNIA",
+  "definition": "An alliance of computer vendors and universities that focus on developing and promoting industry standards for storage networks.",
+  "full": "Storage Networking Industry Association",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "snmp": {
+  "abbr": "SNMP",
+  "definition": "A set of protocols for monitoring systems and devices in complex networks. Information about managed devices is defined and stored in a Management Information Base (MIB).",
+  "full": "Simple Network Management Protocol",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "sns": {
+  "abbr": "SNS",
+  "definition": "",
+  "docs": "8",
+  "full": "storage name service",
+  "source": ""
+ },
+ "sra": {
+  "abbr": "SRA",
+  "definition": "",
+  "docs": "17",
+  "full": "storage replication adapter",
+  "source": ""
+ },
+ "srm": {
+  "abbr": "SRM",
+  "definition": "",
+  "docs": "22",
+  "full": "site recovery manager",
+  "source": ""
+ },
+ "ssa": {
+  "abbr": "SSA",
+  "definition": "",
+  "docs": "4",
+  "full": "serial storage architecture",
+  "source": ""
+ },
+ "ssd": {
+  "abbr": "SSD",
+  "definition": "1. See flash drive.",
+  "full": "solid-state drive",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "ssic": {
+  "abbr": "SSIC",
+  "definition": "",
+  "docs": "269",
+  "full": "system storage interoperation center",
+  "source": ""
+ },
+ "ssl": {
+  "abbr": "SSL",
+  "definition": "A security protocol that provides communication privacy. With SSL, client/server applications can communicate in a way that is designed to prevent eavesdropping, tampering, and message forgery.",
+  "full": "Secure Sockets Layer",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "ssr": {
+  "abbr": "SSR",
+  "definition": "",
+  "docs": "46",
+  "full": "service support representative",
+  "source": ""
+ },
+ "stat": {
+  "abbr": "STAT",
+  "definition": "",
+  "docs": "17",
+  "full": "storage tier advisor tool",
+  "source": ""
+ },
+ "storage type": {
+  "abbr": "storage type",
+  "definition": "The type of storage architecture, either count key data (CKD) or fixed block (FB), for which an array, pool, or volume is provisioned. See also count key data, fixed-block architecture.",
+  "full": "storage architecture type",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "storm": {
+  "abbr": "STORM",
+  "definition": "",
+  "docs": "12",
+  "full": "storage modeller",
+  "source": ""
+ },
+ "stqrp": {
+  "abbr": "STQRP",
+  "definition": "",
+  "docs": "6",
+  "full": "storage technical quality review process",
+  "source": ""
+ },
+ "subnet": {
+  "abbr": "subnet",
+  "definition": "A network that is divided into smaller independent subgroups, which still are interconnected.",
+  "full": "subnetwork",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "svc": {
+  "abbr": "SVC",
+  "definition": "",
+  "docs": "84",
+  "full": "san volume controller",
+  "source": ""
+ },
+ "svpc": {
+  "abbr": "SVPC",
+  "definition": "",
+  "docs": "8",
+  "full": "storage virtualize for public cloud",
+  "source": ""
+ },
+ "sw": {
+  "abbr": "SW",
+  "definition": "",
+  "docs": "12",
+  "full": "short-wave",
+  "source": ""
+ },
+ "syssnap": {
+  "abbr": "SYSSNAP",
+  "definition": "",
+  "docs": "5",
+  "full": "system snapshot",
+  "source": ""
+ },
+ "ta": {
+  "abbr": "TA",
+  "definition": "",
+  "docs": "3",
+  "full": "technical advisor",
+  "source": ""
+ },
+ "tam": {
+  "abbr": "TAM",
+  "definition": "",
+  "docs": "4",
+  "full": "technical account manager",
+  "source": ""
+ },
+ "tca": {
+  "abbr": "TCA",
+  "definition": "",
+  "docs": "12",
+  "full": "target capacity allowance",
+  "source": ""
+ },
+ "tco": {
+  "abbr": "TCO",
+  "definition": "",
+  "docs": "14",
+  "full": "total cost of ownership",
+  "source": ""
+ },
+ "tcp": {
+  "abbr": "TCP",
+  "definition": "",
+  "docs": "50",
+  "full": "transmission control protocol",
+  "source": ""
+ },
+ "tct": {
+  "abbr": "TCT",
+  "definition": "",
+  "docs": "34",
+  "full": "transparent cloud tiering",
+  "source": ""
+ },
+ "tda": {
+  "abbr": "TDA",
+  "definition": "",
+  "docs": "3",
+  "full": "technical delivery assessment",
+  "source": ""
+ },
+ "tdz": {
+  "abbr": "TDZ",
+  "definition": "",
+  "docs": "24",
+  "full": "target driven zoning",
+  "source": ""
+ },
+ "ti": {
+  "abbr": "TI",
+  "definition": "",
+  "docs": "3",
+  "full": "traffic isolation",
+  "source": ""
+ },
+ "timi": {
+  "abbr": "TIMI",
+  "definition": "",
+  "docs": "7",
+  "full": "technology independent machine interface",
+  "source": ""
+ },
+ "tl": {
+  "abbr": "TL",
+  "definition": "",
+  "docs": "6",
+  "full": "technology level",
+  "source": ""
+ },
+ "tlc": {
+  "abbr": "TLC",
+  "definition": "",
+  "docs": "3",
+  "full": "triple level cell",
+  "source": ""
+ },
+ "tls": {
+  "abbr": "TLS",
+  "definition": "",
+  "docs": "87",
+  "full": "transport layer security",
+  "source": ""
+ },
+ "tpgs": {
+  "abbr": "TPGS",
+  "definition": "",
+  "docs": "10",
+  "full": "target port group support",
+  "source": ""
+ },
+ "tpi": {
+  "abbr": "TPI",
+  "definition": "",
+  "docs": "175",
+  "full": "two person integrity",
+  "source": ""
+ },
+ "tpm": {
+  "abbr": "TPM",
+  "definition": "",
+  "docs": "71",
+  "full": "trusted platform module",
+  "source": ""
+ },
+ "tr": {
+  "abbr": "TR",
+  "definition": "",
+  "docs": "6",
+  "full": "technology refresh",
+  "source": ""
+ },
+ "traid": {
+  "abbr": "TRAID",
+  "definition": "",
+  "docs": "16",
+  "full": "traditional raid",
+  "source": ""
+ },
+ "tse": {
+  "abbr": "TSE",
+  "definition": "",
+  "docs": "6",
+  "full": "track space-efficient",
+  "source": ""
+ },
+ "tsm": {
+  "abbr": "TSM",
+  "definition": "",
+  "docs": "16",
+  "full": "transport security model",
+  "source": ""
+ },
+ "tss": {
+  "abbr": "TSS",
+  "definition": "",
+  "docs": "5",
+  "full": "technology support services",
+  "source": ""
+ },
+ "udfs": {
+  "abbr": "UDFS",
+  "definition": "",
+  "docs": "5",
+  "full": "user defined file system",
+  "source": ""
+ },
+ "udp": {
+  "abbr": "UDP",
+  "definition": "",
+  "docs": "17",
+  "full": "user datagram protocol",
+  "source": ""
+ },
+ "ui": {
+  "abbr": "UI",
+  "definition": "",
+  "docs": "4",
+  "full": "user interface",
+  "source": ""
+ },
+ "uid": {
+  "abbr": "UID",
+  "definition": "An identifier that is assigned to storage-system logical units when they are created. It is used to identify the logical unit regardless of the logical unit number (LUN), the status of the logical unit, or whether alternate paths exist to the same device. Typically, a UID is used only once.",
+  "full": "unique identifier",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "upn": {
+  "abbr": "UPN",
+  "definition": "",
+  "docs": "15",
+  "full": "user principal name",
+  "source": ""
+ },
+ "ups": {
+  "abbr": "UPS",
+  "definition": "A source of power from a battery installed between the commercial power and the system that keeps the system running, if a commercial power failure occurs, until it can complete an orderly end to system processing.",
+  "full": "uninterruptible power supply",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "url": {
+  "abbr": "URL",
+  "definition": "",
+  "docs": "5",
+  "full": "uniform resource locator",
+  "source": ""
+ },
+ "usb": {
+  "abbr": "USB",
+  "definition": "",
+  "docs": "39",
+  "full": "universal serial bus",
+  "source": ""
+ },
+ "utp": {
+  "abbr": "UTP",
+  "definition": "",
+  "docs": "27",
+  "full": "unshielded twisted pair",
+  "source": ""
+ },
+ "vaai": {
+  "abbr": "VAAI",
+  "definition": "",
+  "docs": "11",
+  "full": "vstorage apis for array integration",
+  "source": ""
+ },
+ "vasa": {
+  "abbr": "VASA",
+  "definition": "",
+  "docs": "22",
+  "full": "vsphere apis for storage awareness",
+  "source": ""
+ },
+ "vc": {
+  "abbr": "VC",
+  "definition": "",
+  "docs": "5",
+  "full": "virtual connections",
+  "source": ""
+ },
+ "vcc": {
+  "abbr": "VCC",
+  "definition": "",
+  "docs": "4",
+  "full": "volume copy cache",
+  "source": ""
+ },
+ "vcci": {
+  "abbr": "VCCI",
+  "definition": "",
+  "docs": "42",
+  "full": "voluntary control council for interference",
+  "source": ""
+ },
+ "vcf": {
+  "abbr": "VCF",
+  "definition": "",
+  "docs": "4",
+  "full": "vmware cloud foundation",
+  "source": ""
+ },
+ "vdi": {
+  "abbr": "VDI",
+  "definition": "",
+  "docs": "4",
+  "full": "virtual desktop infrastructure",
+  "source": ""
+ },
+ "vdisk": {
+  "abbr": "VDisk",
+  "definition": "See volume.",
+  "full": "virtual disk",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "vg": {
+  "abbr": "VG",
+  "definition": "",
+  "docs": "7",
+  "full": "volume group",
+  "source": ""
+ },
+ "vhd": {
+  "abbr": "VHD",
+  "definition": "",
+  "docs": "8",
+  "full": "virtual hard disk",
+  "source": ""
+ },
+ "vlan": {
+  "abbr": "VLAN",
+  "definition": "",
+  "docs": "131",
+  "full": "virtual local area network",
+  "source": ""
+ },
+ "vlr": {
+  "abbr": "VLR",
+  "definition": "",
+  "docs": "5",
+  "full": "vmware live recovery",
+  "source": ""
+ },
+ "vm": {
+  "abbr": "VM",
+  "definition": "An emulation of a particular computer system. Virtual machines operate based on the computer architecture and functions of a real or hypothetical computer. Their implementations might involve specialized hardware, software, or a combination of both.",
+  "full": "virtual machine",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "vmfs": {
+  "abbr": "VMFS",
+  "definition": "",
+  "docs": "47",
+  "full": "virtual machine file system",
+  "source": ""
+ },
+ "vpc": {
+  "abbr": "VPC",
+  "definition": "",
+  "docs": "8",
+  "full": "virtual private cloud",
+  "source": ""
+ },
+ "vpd": {
+  "abbr": "VPD",
+  "definition": "",
+  "docs": "153",
+  "full": "vital product data",
+  "source": ""
+ },
+ "vpn": {
+  "abbr": "VPN",
+  "definition": "",
+  "docs": "5",
+  "full": "virtual private network",
+  "source": ""
+ },
+ "vsan": {
+  "abbr": "VSAN",
+  "definition": "A fabric within the storage area network (SAN).",
+  "full": "virtual storage area network",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "vscsi": {
+  "abbr": "VSCSI",
+  "definition": "",
+  "docs": "4",
+  "full": "virtual small computer system interface",
+  "source": ""
+ },
+ "vsr": {
+  "abbr": "VSR",
+  "definition": "",
+  "docs": "10",
+  "full": "variable stripe raid",
+  "source": ""
+ },
+ "vt": {
+  "abbr": "VT",
+  "definition": "",
+  "docs": "8",
+  "full": "virtualization technology",
+  "source": ""
+ },
+ "wan": {
+  "abbr": "WAN",
+  "definition": "",
+  "docs": "25",
+  "full": "wide area network",
+  "source": ""
+ },
+ "wfm": {
+  "abbr": "WFM",
+  "definition": "",
+  "docs": "3",
+  "full": "withdrawn from marketing",
+  "source": ""
+ },
+ "worm": {
+  "abbr": "WORM",
+  "definition": "",
+  "docs": "3",
+  "full": "write-once read many",
+  "source": ""
+ },
+ "wwid": {
+  "abbr": "WWID",
+  "definition": "A name identifier that is unique worldwide and that is represented by a 64-bit value that includes the IEEE-assigned organizationally unique identifier (OUI).",
+  "full": "worldwide ID",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "wwn": {
+  "abbr": "WWN",
+  "definition": "A 64-bit, unsigned name identifier that is unique.",
+  "full": "worldwide name",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "wwnn": {
+  "abbr": "WWNN",
+  "definition": "A unique 64-bit identifier for a host containing a Fibre Channel port. See also worldwide port name.",
+  "full": "worldwide node name",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ },
+ "wwpn": {
+  "abbr": "WWPN",
+  "definition": "A unique 64-bit identifier associated with a Fibre Channel adapter port. The WWPN is assigned in an implementation-independent and protocol-independent manner. See also worldwide node name.",
+  "full": "worldwide port name",
+  "source": "https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0?topic=g-glossary-1"
+ }
+}

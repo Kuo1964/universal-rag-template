@@ -94,7 +94,7 @@ OPENAI_BASE_URL: str = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1")
 
 # Web Portal 伺服器設定
 PORTAL_PORT: int = int(os.getenv("PORTAL_PORT", "8888"))
-SERVER_HOST: str = os.getenv("SERVER_HOST", "0.0.0.0")
+SERVER_HOST: str = os.getenv("SERVER_HOST", "127.0.0.1")
 
 # 文本切片與圖片提取閾值參數
 CHUNK_SIZE: int = int(os.getenv("CHUNK_SIZE", "800"))

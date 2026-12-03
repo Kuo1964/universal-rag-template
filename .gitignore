@@ -14,3 +14,8 @@ raw_data/global_*.json
 raw_data/manifest.json
 manifest.json
 .pytest_cache/
+raw_data/auth.sqlite3*
+raw_data/PROGRESS.md
+raw_data/pdfs_deferred/
+raw_data/ibm_docs_crawl_state.json
+raw_data/STOP

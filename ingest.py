@@ -90,7 +90,8 @@ def _ingest_pdfs(manifest: Dict[str, Any], force: bool = False, enable_vision: b
         if not force and isinstance(prev_record, dict) and prev_record.get("hash") == file_hash:
             continue
 
-        delete_source_from_db(src_name)
+        if prev_record is not None:
+            delete_source_from_db(src_name)
         text_chunks, image_records = parse_pdf(pdf_path, extract_images=enable_vision)
         written = add_chunks_to_db(text_chunks)
 
@@ -102,7 +103,8 @@ def _ingest_pdfs(manifest: Dict[str, Any], force: bool = False, enable_vision: b
         }
         processed_pdfs += 1
         new_chunks += written
-        print(f"  ├─ [PDF 入庫] {src_name}：寫入 {written} 個 Chunks")
+        save_manifest(manifest)
+        print(f"  ├─ [PDF 入庫] {src_name}：寫入 {written} 個 Chunks", flush=True)
 
     build_fts_index(force=force)
     return {"pdfs_processed": processed_pdfs, "pdf_chunks_added": new_chunks}

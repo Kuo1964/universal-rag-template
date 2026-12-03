@@ -1,1 +1,58 @@
-# 請於此處逐行貼上要擷取的產品官方文件網址（支援動態 SPA 與同網域遞迴爬取）
+# IBM FlashSystem 全版本官方網址清單 (9.2.x ~ 8.4.x & SVC)
+
+# ================= 9.1 / 9.2 系列 =================
+# FS5000 系列
+https://www.ibm.com/docs/en/flashsystem-5x00/9.2.0
+https://www.ibm.com/docs/en/flashsystem-5x00/9.1.3
+https://www.ibm.com/docs/en/flashsystem-5x00/9.1.2
+https://www.ibm.com/docs/en/flashsystem-5x00/9.1.1
+https://www.ibm.com/docs/en/flashsystem-5x00/9.1.0
+
+# FS7000 系列
+https://www.ibm.com/docs/en/flashsystem-7x00/9.2.0
+https://www.ibm.com/docs/en/flashsystem-7x00/9.1.3
+https://www.ibm.com/docs/en/flashsystem-7x00/9.1.2
+https://www.ibm.com/docs/en/flashsystem-7x00/9.1.1
+https://www.ibm.com/docs/en/flashsystem-7x00/9.1.0
+
+# FS9000 系列
+https://www.ibm.com/docs/en/flashsystem-9x00/9.2.0
+https://www.ibm.com/docs/en/flashsystem-9x00/9.1.3
+https://www.ibm.com/docs/en/flashsystem-9x00/9.1.2
+https://www.ibm.com/docs/en/flashsystem-9x00/9.1.1
+https://www.ibm.com/docs/en/flashsystem-9x00/9.1.0
+
+# SAN Volume Controller (SVC) 全版本
+https://www.ibm.com/docs/en/sanvolumecontroller/9.2.0
+https://www.ibm.com/docs/en/sanvolumecontroller/9.1.3
+https://www.ibm.com/docs/en/sanvolumecontroller/9.1.2
+https://www.ibm.com/docs/en/sanvolumecontroller/9.1.1
+https://www.ibm.com/docs/en/sanvolumecontroller/9.1.0
+https://www.ibm.com/docs/en/sanvolumecontroller/8.7.0
+https://www.ibm.com/docs/en/sanvolumecontroller/8.6.0
+https://www.ibm.com/docs/en/sanvolumecontroller/8.5.0
+https://www.ibm.com/docs/en/sanvolumecontroller/8.4.0
+https://www.ibm.com/docs/en/sanvolumecontroller
+
+# ================= 8.7 系列 =================
+# FS5000 系列
+https://www.ibm.com/docs/en/flashsystem-5x00/8.7.0
+
+# FS7000 系列
+https://www.ibm.com/docs/en/flashsystem-7x00/8.7.0
+
+# FS9000 系列
+https://www.ibm.com/docs/en/flashsystem-9x00/8.7.0
+
+# ================= 8.6 系列 =================
+https://www.ibm.com/docs/en/flashsystem-5x00/8.6.0
+https://www.ibm.com/docs/en/flashsystem-7x00/8.6.0
+https://www.ibm.com/docs/en/flashsystem-9x00/8.6.0
+
+# ================= 8.5 系列 =================
+https://www.ibm.com/docs/en/flashsystem-5x00/8.5.0
+https://www.ibm.com/docs/en/flashsystem-7x00/8.5.0
+https://www.ibm.com/docs/en/flashsystem-9x00/8.5.0
+
+# ================= 8.4 系列 =================
+https://www.ibm.com/docs/en/flashsystem-5x00/8.4.0

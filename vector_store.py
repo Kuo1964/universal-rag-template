@@ -129,6 +129,15 @@ def is_pure_toc_chunk(text: str) -> bool:
     return (len(link_lines) / len(lines)) >= 0.45 or (len(dot_lines) / len(lines)) >= 0.35
 
 
+_DOCS_URL_RE = re.compile(r"/docs/en/([^/?]+)/([^/?]+)")
+
+
+def parse_docs_version(url: str) -> Dict[str, str]:
+    """從 IBM Documentation 網址解析產品與版本，例如 .../sanvolumecontroller/9.2.0?topic=... """
+    m = _DOCS_URL_RE.search(url or "")
+    return {"product": m.group(1), "version": m.group(2)} if m else {}
+
+
 def get_fts_db_path() -> Path:
     """取得目前 SQLite FTS5 資料庫路徑"""
     config.RAW_DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -269,8 +278,47 @@ def _format_fts_or_query(tokens: List[str], limit: int = 14) -> str:
     return " OR ".join(safe_terms)
 
 
+_ABBR_CACHE: Dict[str, Any] = {}
+
+
+def _load_abbreviations(profile: Dict[str, Any]) -> Dict[str, Dict[str, str]]:
+    """載入 profiles/<product_id>_abbreviations.json（由 scripts/build_abbreviations.py 產生）"""
+    import json
+    from pathlib import Path
+
+    product_id = str(profile.get("product_id", ""))
+    if product_id in _ABBR_CACHE:
+        return _ABBR_CACHE[product_id]
+    path = Path(__file__).resolve().parent / "profiles" / f"{product_id}_abbreviations.json"
+    table: Dict[str, Dict[str, str]] = {}
+    if path.is_file():
+        try:
+            table = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            table = {}
+    _ABBR_CACHE[product_id] = table
+    return table
+
+
+def detect_abbreviations(query_text: str, profile: Optional[Dict[str, Any]] = None) -> List[Dict[str, str]]:
+    """找出提問中出現的縮寫（整詞、不分大小寫），回傳 [{abbr, full, source}]"""
+    import re
+
+    active_profile = profile or load_active_profile()
+    table = _load_abbreviations(active_profile)
+    found: List[Dict[str, str]] = []
+    seen: set = set()
+    for tok in re.findall(r"[A-Za-z][A-Za-z0-9/\-]{1,14}", query_text):
+        key = tok.lower()
+        entry = table.get(key)
+        if entry and key not in seen:
+            seen.add(key)
+            found.append({"abbr": entry.get("abbr", tok), "full": entry.get("full", ""), "source": entry.get("source", "")})
+    return found
+
+
 def expand_query_with_profile(query_text: str, profile: Optional[Dict[str, Any]] = None) -> List[str]:
-    """依據目前啟用的 Product Profile 同義詞表進行查詢擴展"""
+    """依據目前啟用的 Product Profile 同義詞表與縮寫表進行查詢擴展"""
     active_profile = profile or load_active_profile()
     synonyms: Dict[str, List[str]] = active_profile.get("synonyms") or {}
     q_lower = query_text.lower()
@@ -286,6 +334,15 @@ def expand_query_with_profile(query_text: str, profile: Optional[Dict[str, Any]]
             for v in val_list:
                 if v not in expanded:
                     expanded.append(v)
+    for item in detect_abbreviations(query_text, active_profile):
+        if item["full"] and item["full"] not in expanded:
+            expanded.append(item["full"])
+    # 中文提問時，嵌入模型與 FTS 對中文語意都偏弱；把問題中的英文技術詞（產品、指令、元件名）
+    # 抽出補進擴展詞，讓兩軌都能以英文文件的字彙命中。
+    if re.search(r"[\u4e00-\u9fff]", query_text):
+        english = " ".join(re.findall(r"[A-Za-z][A-Za-z0-9\-_]*(?:\s+[A-Za-z][A-Za-z0-9\-_]*)*", query_text))
+        if english and english.lower() not in (e.lower() for e in expanded):
+            expanded.append(english)
     return expanded
 
 
@@ -293,6 +350,8 @@ def search_fts_bm25(
     query_text: str,
     expanded_terms: Optional[List[str]] = None,
     top_k: int = 15,
+    version: str = "",
+    doc_type: str = "",
 ) -> List[Dict[str, Any]]:
     """執行 SQLite FTS5 BM25 精確檢索（涵蓋所有已索引 PDF 與網頁）"""
     db_path = build_fts_index()
@@ -309,10 +368,12 @@ def search_fts_bm25(
             SELECT doc_type, source, page, url, content, bm25(fts_documents) AS rank_score
             FROM fts_documents
             WHERE fts_documents MATCH ?
+              AND (? = '' OR doc_type != 'web' OR url LIKE ?)
+              AND (? = '' OR doc_type = ?)
             ORDER BY rank_score
             LIMIT ?
             """,
-            (fts_expr, top_k * 2),
+            (fts_expr, version, f"%/{version}?%", doc_type, doc_type, top_k * 2),
         )
         rows = cursor.fetchall()
         conn.close()
@@ -332,6 +393,7 @@ def search_fts_bm25(
         }
         if url:
             meta["url"] = url
+            meta.update(parse_docs_version(url))
         results.append(
             {
                 "content": snippet,
@@ -347,6 +409,7 @@ def query_kb(
     query_text: str,
     top_k: int = 10,
     collection_name: Optional[str] = None,
+    version: str = "",
 ) -> List[Dict[str, Any]]:
     """
     執行雙軌混合檢索（ChromaDB 語意向量 + SQLite FTS5 BM25 精確匹配），
@@ -359,18 +422,22 @@ def query_kb(
     expanded_terms = expand_query_with_profile(query_text, profile=profile)
     enhanced_query = f"{query_text} {' '.join(expanded_terms)}".strip()
 
-    # 軌道 1：ChromaDB 語意檢索
+    # 軌道 1：ChromaDB 語意檢索。多取候選，讓網頁來源不被大量 PDF 擠出；
+    # 指定版本時只用 version 過濾（type=web 過濾在本庫實測要 13 秒）。
     vector_results: List[Dict[str, Any]] = []
     try:
         collection = get_chroma_collection(collection_name=collection_name)
         total_count = collection.count()
         if total_count > 0:
-            n_results = min(max(top_k, 5), total_count)
-            raw_res = collection.query(
-                query_texts=[enhanced_query],
-                n_results=n_results,
-                include=["documents", "metadatas", "distances"],
-            )
+            n_results = min(max(top_k * 5, 20), total_count)
+            query_args: Dict[str, Any] = {
+                "query_texts": [enhanced_query],
+                "n_results": n_results,
+                "include": ["documents", "metadatas", "distances"],
+            }
+            if version:
+                query_args["where"] = {"version": version}
+            raw_res = collection.query(**query_args)
             docs = (raw_res.get("documents") or [[]])[0]
             metas = (raw_res.get("metadatas") or [[]])[0]
             dists = (raw_res.get("distances") or [[]])[0]
@@ -387,11 +454,36 @@ def query_kb(
                         "channel": "vector",
                     }
                 )
+            if version:
+                # 版本過濾排除了 PDF，另外不過濾取一組 PDF 候選補回
+                pdf_res = collection.query(
+                    query_texts=[enhanced_query],
+                    n_results=min(max(top_k * 5, 20), total_count),
+                    include=["documents", "metadatas", "distances"],
+                )
+                for doc, meta, dist in zip(
+                    (pdf_res.get("documents") or [[]])[0],
+                    (pdf_res.get("metadatas") or [[]])[0],
+                    (pdf_res.get("distances") or [[]])[0],
+                ):
+                    if (meta or {}).get("type") != "pdf" or is_pure_toc_chunk(doc):
+                        continue
+                    vector_results.append(
+                        {
+                            "content": doc,
+                            "metadata": meta or {},
+                            "similarity_score": round(max(0.0, min(1.0, 1.0 - float(dist))), 4),
+                            "channel": "vector",
+                        }
+                    )
     except Exception as exc:
         print(f"[警告] ChromaDB 向量檢索失敗: {exc}")
 
-    # 軌道 2：SQLite FTS5 BM25 精確關鍵字檢索
-    fts_results = search_fts_bm25(query_text, expanded_terms=expanded_terms, top_k=top_k)
+    # 軌道 2：SQLite FTS5 BM25 精確關鍵字檢索（一般 + 網頁專屬）
+    fts_results = search_fts_bm25(query_text, expanded_terms=expanded_terms, top_k=top_k, version=version)
+    fts_results += search_fts_bm25(
+        query_text, expanded_terms=expanded_terms, top_k=top_k, version=version, doc_type="web"
+    )
 
     # 雙軌結果融合與去重
     merged: Dict[str, Dict[str, Any]] = {}
@@ -414,8 +506,27 @@ def query_kb(
             )
             existing["channel"] = "hybrid"
 
+    # 機型優先：提問中的機型（如 5600）若與 PDF 檔名吻合加較多分；
+    # 網頁只有系列層級（flashsystem-5x00），同系列加較少分。
+    models = {m.lower() for m in re.findall(r"(?<![0-9])([579][0-9]00)(?![0-9])", query_text)}
+    if models:
+        series = {f"flashsystem-{m[0]}x00" for m in models}
+        for item in merged.values():
+            meta = item.get("metadata", {})
+            src = str(meta.get("source", "")).lower()
+            if meta.get("type") == "pdf" and any(f"fs{m}" in src for m in models):
+                item["similarity_score"] = round(item["similarity_score"] + 0.3, 4)
+            elif meta.get("type") == "web" and str(meta.get("product", "")).lower() in series:
+                item["similarity_score"] = round(item["similarity_score"] + 0.1, 4)
+
     ranked = sorted(merged.values(), key=lambda x: x.get("similarity_score", 0.0), reverse=True)
-    return ranked[:top_k]
+
+    # 保留名額：網頁來源至少佔 top_k 的一半（若有足夠網頁候選），其餘依分數
+    web_quota = top_k // 2
+    web_items = [r for r in ranked if r.get("metadata", {}).get("type") == "web"][:web_quota]
+    chosen_ids = {id(r) for r in web_items}
+    rest = [r for r in ranked if id(r) not in chosen_ids][: top_k - len(web_items)]
+    return sorted(web_items + rest, key=lambda x: x.get("similarity_score", 0.0), reverse=True)
 
 
 def get_fts_stats() -> Dict[str, int]:

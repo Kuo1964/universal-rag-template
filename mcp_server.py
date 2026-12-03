@@ -24,7 +24,7 @@ mcp = FastMCP("Universal-DualTrack-RAG-KB")
 
 
 @mcp.tool()
-def search_kb(query: str, top_k: int = 8) -> str:
+def search_kb(query: str, top_k: int = 8, version: str = "") -> str:
     """
     執行雙軌混合檢索（ChromaDB 語意向量 + SQLite FTS5 BM25 全文檢索），
     同時支援已入庫之 PDF 手冊與網站擷取頁面，並隨附當前產品 Profile 的領域防護欄約束。
@@ -33,9 +33,10 @@ def search_kb(query: str, top_k: int = 8) -> str:
     Args:
         query: 使用者的技術提問或關鍵字
         top_k: 回傳最相關的技術片段數量（預設 8）
+        version: 限定網頁來源的產品版本，例如 "9.2.0"；PDF 不受影響。留空則不過濾。
     """
     profile = load_active_profile()
-    results = vector_store.query_kb(query_text=query, top_k=top_k)
+    results = vector_store.query_kb(query_text=query, top_k=top_k, version=version)
 
     guardrails = [str(g) for g in (profile.get("domain_guardrails") or [])]
     guardrails_str = "\n".join(f"- {rule}" for rule in guardrails)
