@@ -162,6 +162,15 @@ def parse_version_tuple(v: str) -> tuple[int, ...]:
     return tuple(parts) if parts else (0,)
 
 
+def _norm_for_compare(text: str) -> str:
+    """比對跨版本內容是否實質不同：忽略標題列、連結網址、產品代碼與版本號、空白與大小寫"""
+    body = text.split("\n", 1)[-1]  # 第一行是含版本名的頁面標題，不算內容差異
+    body = re.sub(r"\]\([^)]*\)", "]", body)
+    body = re.sub(r"\b[A-Z]{2,}[A-Z0-9]*_\d+\.\d+\.\d+\w*\b", "", body)
+    body = re.sub(r"\b\d+\.\d+\.\d+(\.\w+)?\b", "", body)
+    return re.sub(r"\s+", " ", body).strip().lower()
+
+
 def deduplicate_web_by_normalized_url(
     items: List[Dict[str, Any]],
     target_version: str = "",
@@ -217,11 +226,29 @@ def deduplicate_web_by_normalized_url(
         max_score = max(float(g.get("similarity_score", 0.0)) for g in group)
         rep["similarity_score"] = round(max_score, 4)
 
-        longest_content = max((g.get("content", "") for g in group), key=len)
+        # 只在「內容與代表版本相同」的版本之間，換用較長的全文（避免短 chunk 截斷）。
+        # 不可跨到內容不同的版本，否則會把舊版內容當成最新版回答。
+        rep_key = _norm_for_compare(str(rep.get("content", "")))
+        same_body = [g.get("content", "") for g in group if rep_key and rep_key in _norm_for_compare(str(g.get("content", "")))]
+        longest_content = max(same_body, key=len) if same_body else ""
         if len(longest_content) > len(rep.get("content", "")):
             rep["content"] = longest_content
 
         rep_version = str(rep_meta.get("version", ""))
+        rep_norm = _norm_for_compare(str(rep.get("content", "")))
+        differing = sorted(
+            {
+                str(g.get("metadata", {}).get("version"))
+                for g in group
+                if g.get("metadata", {}).get("version")
+                and str(g.get("metadata", {}).get("version")) != rep_version
+                and _norm_for_compare(str(g.get("content", ""))) != rep_norm
+            },
+            key=parse_version_tuple,
+            reverse=True,
+        )
+        if differing and not target_version:
+            rep_meta["differing_versions"] = differing
         other_versions = sorted(
             [v for v in all_versions if v != rep_version],
             key=parse_version_tuple,

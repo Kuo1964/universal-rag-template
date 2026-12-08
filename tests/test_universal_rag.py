@@ -245,6 +245,28 @@ class TestUniversalRagTemplate(unittest.TestCase):
         self.assertTrue(any("chnodeip" in v for v in blocked_res["violations"]))
         self.assertTrue(any("chportethernet" in s for s in blocked_res["suggestions"]))
 
+    def test_dedup_flags_versions_with_different_content(self) -> None:
+        """不同版本內容相同時不標記；內容不同時標記，且指定版本時不標記"""
+        base = "https://www.ibm.com/docs/en/flashsystem-5x00/{v}?topic=x-power-led"
+
+        def item(v: str, body: str) -> Dict:
+            return {
+                "content": f"Title {v}\n{body}",
+                "similarity_score": 0.5,
+                "metadata": {"type": "web", "url": base.format(v=v), "version": v},
+            }
+
+        items = [item("9.2.0", "FAST FLASH means POST"), item("9.1.3", "FAST FLASH means POST"), item("8.6.0", "FAST FLASH means destage")]
+        out = vector_store.deduplicate_web_by_normalized_url(items, target_version="")
+        self.assertEqual(len(out), 1)
+        self.assertEqual(out[0]["metadata"]["version"], "9.2.0")
+        self.assertEqual(out[0]["metadata"]["differing_versions"], ["8.6.0"])
+        self.assertEqual(out[0]["metadata"]["other_versions"], ["9.1.3", "8.6.0"])
+        same = vector_store.deduplicate_web_by_normalized_url(items[:2], target_version="")
+        self.assertNotIn("differing_versions", same[0]["metadata"])
+        pinned = vector_store.deduplicate_web_by_normalized_url(items, target_version="8.6.0")
+        self.assertNotIn("differing_versions", pinned[0]["metadata"])
+
     def test_version_helpers_and_web_deduplication(self) -> None:
         """驗證版本解析、規範化 URL 與跨版本折疊去重機制"""
         # 1. 驗證 URL 規範化（移除版本號）

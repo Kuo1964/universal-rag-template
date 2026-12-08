@@ -233,6 +233,7 @@ document.getElementById('go').onclick=async()=>{{
   const d=await r.json().catch(()=>({{}}));st.textContent='';
   if(!r.ok){{out.innerHTML='<p class="err">'+esc(d.detail||'發生錯誤')+'</p>';return;}}
   let h='';
+  if(d.version_differs&&d.version_differs.length){{h+='<div class="card"><b>版本提醒</b><br>你沒有指定版本，以上依最新版本回答。版本 '+d.version_differs.map(esc).join('、')+' 的相關內容不同，若你的環境不是最新版，請在上方選擇版本後重新提問。</div>';}}
   if(d.abbreviations&&d.abbreviations.length){{h+='<div class="card"><b>縮寫理解</b><br>'+d.abbreviations.map(a=>'<span class="tag">'+esc(a.abbr)+' = '+esc(a.full)+'</span>').join('')+'</div>';}}
   h+='<div class="card"><pre>'+esc(d.answer)+'</pre></div>';
   if(d.audit&&d.audit.violations&&d.audit.violations.length){{h+='<div class="card"><b class="err">稽核提示</b><ul>'+d.audit.violations.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul></div>';}}

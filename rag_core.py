@@ -48,7 +48,10 @@ def format_context_blocks(docs: List[Dict[str, Any]]) -> str:
         url = meta.get("url", "")
         score = doc.get("similarity_score", 0.0)
         other_v = meta.get("other_versions")
+        diff_v = meta.get("differing_versions")
         v_note = f" (亦適用於版本: {', '.join(other_v)})" if other_v else ""
+        if diff_v:
+            v_note += f" [注意: 版本 {', '.join(diff_v)} 的內容與此版本不同]"
         if doc_type == "web" and url:
             header = f"[資料 {idx} | 網頁來源: {url}{v_note} | 相關度: {score:.2f}]"
         else:
@@ -125,6 +128,11 @@ def process_query(
     clash_info = UniversalAmbiguityDetector.evaluate_clash(query_text, profile_name=profile_name)
     docs = vector_store.query_kb(query_text=query_text, top_k=top_k, version=version)
     abbreviations = vector_store.detect_abbreviations(query_text, profile)
+    version_differs = sorted(
+        {v for d in docs for v in (d.get("metadata") or {}).get("differing_versions", [])},
+        key=vector_store.parse_version_tuple,
+        reverse=True,
+    ) if not version else []
 
     if not docs:
         return {
@@ -146,8 +154,20 @@ def process_query(
         lines = "\n".join(f"- {a['abbr']} = {a['full']}" for a in abbreviations)
         abbr_note = f"\n【提問中的縮寫（來自知識庫）】：\n{lines}\n"
 
+    version_note = ""
+    if version_differs:
+        latest = max((d.get("metadata") or {}).get("version", "") for d in docs if (d.get("metadata") or {}).get("version"))
+        version_note = (
+            f"\n【版本提醒】：使用者沒有指定軟體版本。參考資料預設採用最新版本（{latest}），"
+            f"但版本 {', '.join(version_differs)} 的相關內容與最新版不同。"
+            "請在答案開頭明確聲明「以下依據最新版本 "
+            f"{latest}」，並在結尾簡短提醒使用者：若實際環境是其他版本，請告知版本以便提供對應答案。"
+            "不要自行猜測使用者的版本，也不要把不同版本的內容混在一起敘述。\n"
+        )
+
     user_prompt = (
         f"【使用者提問】：\n{query_text}\n"
+        f"{version_note}"
         f"{abbr_note}"
         f"{clash_note}\n"
         f"【雙軌檢索參考資料】：\n{context_text}\n\n"
@@ -174,4 +194,5 @@ def process_query(
         "audit": audit_res,
         "clash": clash_info,
         "abbreviations": abbreviations,
+        "version_differs": version_differs,
     }
